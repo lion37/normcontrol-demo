@@ -278,6 +278,10 @@ a.btn.full-m{white-space:nowrap}
 @media (min-width:1024px){.up-grid{align-items:stretch !important}.up-grid .sum{position:sticky;top:16px}}
 @media (max-width:1023px){.up-grid{flex-direction:column;flex-wrap:nowrap !important;align-items:stretch !important}.up-grid > section{flex:none !important}.up-grid > section:first-child{display:contents !important}.up-grid > section:last-child{order:1}.up-grid .sum{order:2}}
 [hidden]{display:none !important}
+:root{--seg-on:var(--surface)}
+:root[data-theme=dark]{--seg-on:var(--fill-5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--seg-on:var(--fill-5)}}
+.lg-page [role="tablist"] [role="tab"][aria-selected="true"]{background:var(--seg-on) !important}
 /* app:end */
 </style>
 

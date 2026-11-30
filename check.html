@@ -273,6 +273,10 @@ a.btn.full-m{white-space:nowrap}
 .lg-page ol[aria-label="Шаги оформления"] > li[aria-current="step"]{border-top-color:var(--ink)}
 .lg-page label a{white-space:nowrap}
 [hidden]{display:none !important}
+:root{--seg-on:var(--surface)}
+:root[data-theme=dark]{--seg-on:var(--fill-5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--seg-on:var(--fill-5)}}
+.lg-page [role="tablist"] [role="tab"][aria-selected="true"]{background:var(--seg-on) !important}
 /* app:end */
 </style>
 
