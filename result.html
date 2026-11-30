@@ -282,8 +282,19 @@ a.btn.full-m{white-space:nowrap}
 .bar{height:8px;border-radius:999px;background:var(--fill-2);overflow:hidden}
 .bar span{display:block;height:100%;background:var(--accent-deep);transform-origin:left;transition:transform .4s ease}
 .proc-sheet{justify-self:center;width:100%;max-width:240px;aspect-ratio:210 / 297;background:var(--surface);border-radius:8px;padding:12% 10%;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px -24px color-mix(in srgb,var(--shade) 45%,transparent)}
-.proc-sheet .ln{display:block;height:8px;border-radius:4px;background:var(--fill-2)}
-.proc-sheet .w40{width:40%}.proc-sheet .w60{width:60%}.proc-sheet .w70{width:70%}.proc-sheet .w80{width:80%}.proc-sheet .c{align-self:center;margin-bottom:8px}
+/* лист «оформляется»: строки из беспорядка встают на место по шагам */
+.proc-sheet{position:relative;overflow:hidden}
+.proc-sheet .ln{display:block;height:8px;border-radius:4px;background:var(--fill-3);transform-origin:left center;transform:translateX(var(--dx)) rotate(var(--r)) scaleX(var(--sx));transition:transform .6s cubic-bezier(.22,1,.36,1) calc(var(--i) * 70ms),background-color .4s ease calc(var(--i) * 70ms)}
+.proc-sheet .w40{width:40%}.proc-sheet .w50{width:50%}.proc-sheet .w60{width:60%}.proc-sheet .w70{width:70%}.proc-sheet .w80{width:80%}
+.proc-sheet .c{align-self:center;margin-bottom:8px;height:10px;transform:translateX(-70%)}
+.proc-sheet:not(.s0) .ln{transform:none;background:var(--fill-2)}
+.proc-sheet:not(.s0) .c{transform:translateX(-70%)}
+.proc-sheet.s2 .c,.proc-sheet.s3 .c,.proc-sheet.s4 .c{transform:none;background:var(--ink-3)}
+.proc-sheet.s2 .ind,.proc-sheet.s3 .ind,.proc-sheet.s4 .ind{transform:translateX(12%)}
+.proc-sheet.s3 .ln{background:color-mix(in srgb,var(--accent-deep) 45%,var(--fill-2))}
+.proc-sheet .scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 44%,color-mix(in srgb,var(--accent) 55%,transparent) 50%,transparent 56%);animation:scan 1.6s linear infinite}
+@keyframes scan{from{transform:translateY(-56%)}to{transform:translateY(56%)}}
+@media (prefers-reduced-motion:reduce){.proc-sheet .ln{transition:none}.proc-sheet .scan{display:none}}
 .fail-card{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:40px;border:1px solid var(--line);border-radius:24px;background:var(--surface);color:var(--ink)}
 .fail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .fail-card .fail-note{font-size:14px}
@@ -347,7 +358,7 @@ a.btn.full-m{white-space:nowrap}
 <p>Применяем выбранные параметры и проверяем результат. Не закрывайте страницу: предпросмотр откроется здесь же.</p>
 <div class="bar" aria-hidden="true"><span style="transform: scaleX({{procRatio}})"></span></div>
 </div>
-<div class="proc-sheet tone-light" aria-hidden="true"><i class="ln w40 c"></i><i class="ln"></i><i class="ln"></i><i class="ln w80"></i><i class="ln"></i><i class="ln w60"></i><i class="ln"></i><i class="ln"></i><i class="ln w70"></i></div>
+<div class="proc-sheet tone-light {{sheetCls}}" aria-hidden="true"><i class="ln w40 c" style="--i: 0; --dx: 0; --r: 0deg; --sx: 1"></i><i class="ln ind w80" style="--i: 1; --dx: -10px; --r: -1.6deg; --sx: .9"></i><i class="ln " style="--i: 2; --dx: 6px; --r: .8deg; --sx: .82"></i><i class="ln " style="--i: 3; --dx: -4px; --r: -.6deg; --sx: 1"></i><i class="ln w60" style="--i: 4; --dx: 12px; --r: 1.4deg; --sx: .88"></i><i class="ln ind w80" style="--i: 5; --dx: -8px; --r: 1deg; --sx: .94"></i><i class="ln " style="--i: 6; --dx: 5px; --r: -1.2deg; --sx: .8"></i><i class="ln " style="--i: 7; --dx: -12px; --r: .6deg; --sx: .92"></i><i class="ln w70" style="--i: 8; --dx: 8px; --r: -1deg; --sx: .86"></i><i class="ln ind w80" style="--i: 9; --dx: -6px; --r: 1.3deg; --sx: .9"></i><i class="ln " style="--i: 10; --dx: 10px; --r: -.8deg; --sx: .84"></i><i class="ln w50" style="--i: 11; --dx: -4px; --r: .9deg; --sx: .96"></i><i class="scan"></i></div>
 </section>
 </sc-if>
 
@@ -531,6 +542,7 @@ class Component extends DCLogic {
       isProcessing: s.phase === 'processing',
       isFailed: s.phase === 'failed',
       isReady: s.phase === 'ready',
+      sheetCls: 's' + s.step,
       procRatio: (Math.min(s.step + 0.5, 4) / 4).toFixed(2),
       steps: ['Проверяем файл', 'Применяем параметры', 'Проверяем результат', 'Предпросмотр готов'].map((label, i) => {
         const bad = s.phase === 'failed' && i === s.step;
