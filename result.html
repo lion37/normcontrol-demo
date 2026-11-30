@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Результат и оплата: демо</title>
+<meta name="description" content="Предпросмотр оформленной работы и отчёт об изменениях до оплаты.">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+<meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · checked: 2026-11-30 · genre: modern-minimal (inferred)
+ * floor: 3 open (19 Russian grammatical dash, 62 unchecked-state tick, 73 result report list) · fixed: 2a, 26a, 34, 40, 48, 49a, 54, 58, 63, 67, 7a, 26b, F6, F23, F26 · structural: printed (8, 9, 39b, 42, 44c, 59, 73, 80)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · dismissed 19 · the flagged dash is the Russian grammatical тире between subject and predicate, which Russian punctuation requires */
+/* Hallmark · dismissed 62 · the tick inside .chk-box is hidden until its checkbox is :checked, a pure-CSS state (.chk-in:checked + .chk-box svg), not a script reveal */
+
+/* theme:begin */
+/* Тема «Оформление» — единственное место, где заданы цвета.
+   Светлые значения совпадают с макетами P0; тёмная палитра спроектирована отдельно.
+   Константы (night, accent, …) одинаковы в обеих темах; .tone-light возвращает светлые
+   значения внутри «бумаги» документа и на акцентных плашках. Вставляется в макеты tools/retheme.py. */
+:root{
+  --white:#FFFFFF;--shade:#05080C;--shade-ink:#151A23;--gray:#767680;--slate:#7F8A99;
+  --night:#121A24;--night-0:#0F161F;--night-1:#131C27;--night-2:#142033;--night-3:#1E2834;--night-4:#233042;--night-5:#2A3646;--night-6:#3A4554;
+  --night-glass-1:#2C384A;--night-glass-2:#161E2A;
+  --night-ink-2:#C9D1DC;--night-ink-3:#9AA5B4;--night-ink-4:#8B97A8;
+  --accent:#C5F66A;--accent-hi:#DCFF96;--accent-lo:#B2E852;--accent-hover:#B4EA52;--accent-mid:#A9DB4C;--accent-deep:#9BD43A;--accent-pale:#E9FBC9;
+  --accent-ink:#121A24;--accent-shadow:#699B14;
+  --font-ui:Manrope,system-ui,sans-serif;--font-doc:'Times New Roman',Times,serif;--font-doc-alt:Arial,sans-serif;
+  --sky:#A9C9FF;--blue:#4A7BD0;--amber:#E8A33B;--coral:#E85040;--coral-2:#FF9C8C;--coral-3:#FF7864;--coral-ink:#FFD3CC;
+}
+:root{
+  /* светлые значения — константы; :root и .tone-light ссылаются на них */
+  --l-page:#F7F8FA;--l-surface:#FFFFFF;--l-sheet:#FFFFFF;--l-fill-1:#F2F4F7;--l-fill-2:#EEF0F3;--l-fill-3:#E9ECF1;--l-fill-4:#DCE1E8;--l-fill-5:#C4CBD5;--l-line:#DCE1E8;--l-line-soft:#EEF0F3;--l-line-3:#B8C1CD;--l-line-hover:#C9D3E0;--l-line-ink:#151A23;--l-line-inv:#121A24;--l-ink:#151A23;--l-ink-2:#3D4553;--l-ink-3:#596273;--l-ink-4:#6B7482;--l-ink-faint:#6B7482;--l-field-line:#7C8695;--l-inv-1:#121A24;--l-inv-2:#151A23;--l-inv-3:#1C2633;--l-inv-4:#2C3849;--l-inv-hover:#0A0F16;--l-ok-0:#FAFFF2;--l-ok-1:#F4FDE4;--l-ok-2:#F0FADF;--l-ok-3:#ECF8D6;--l-ok-4:#DDF5B4;--l-ok-line:#E2F3C4;--l-ok-ink:#2E5A12;--l-ok-ink-2:#2F3B1E;--l-ok-ink-3:#1F3A0C;--l-info-1:#EAF1FF;--l-info-2:#E2EBFF;--l-info-ink:#2B4C86;--l-info-ink-2:#1F3A68;--l-info-line:#4A7BD0;--l-info-mid:#7FA4E0;--l-info-soft:#BFD3F5;--l-err-1:#FFF8F7;--l-err-2:#FDECEA;--l-err-3:#FFE7E3;--l-err-4:#FFD9D4;--l-err-line:#F3C1BB;--l-err-line-strong:#B42318;--l-err-ink:#B42318;--l-err-ink-2:#9F1F12;--l-err-ink-3:#7A1A12;--l-warn-1:#FFF1DB;--l-warn-2:#FFE3B8;--l-warn-ink:#8A5300;--l-violet-1:#F1E8FF;
+}
+:root,.tone-light{
+  color-scheme:light;
+  --page:var(--l-page);
+  --surface:var(--l-surface);
+  --sheet:var(--l-sheet);
+  --fill-1:var(--l-fill-1);
+  --fill-2:var(--l-fill-2);
+  --fill-3:var(--l-fill-3);
+  --fill-4:var(--l-fill-4);
+  --fill-5:var(--l-fill-5);
+  --line:var(--l-line);
+  --line-soft:var(--l-line-soft);
+  --line-3:var(--l-line-3);
+  --line-hover:var(--l-line-hover);
+  --line-ink:var(--l-line-ink);
+  --line-inv:var(--l-line-inv);
+  --ink:var(--l-ink);
+  --ink-2:var(--l-ink-2);
+  --ink-3:var(--l-ink-3);
+  --ink-4:var(--l-ink-4);
+  --ink-faint:var(--l-ink-faint);
+  --inv-1:var(--l-inv-1);
+  --inv-2:var(--l-inv-2);
+  --inv-3:var(--l-inv-3);
+  --inv-4:var(--l-inv-4);
+  --inv-hover:var(--l-inv-hover);
+  --ok-0:var(--l-ok-0);
+  --ok-1:var(--l-ok-1);
+  --ok-2:var(--l-ok-2);
+  --ok-3:var(--l-ok-3);
+  --ok-4:var(--l-ok-4);
+  --ok-line:var(--l-ok-line);
+  --ok-ink:var(--l-ok-ink);
+  --ok-ink-2:var(--l-ok-ink-2);
+  --ok-ink-3:var(--l-ok-ink-3);
+  --info-1:var(--l-info-1);
+  --info-2:var(--l-info-2);
+  --info-ink:var(--l-info-ink);
+  --info-ink-2:var(--l-info-ink-2);
+  --info-line:var(--l-info-line);
+  --info-mid:var(--l-info-mid);
+  --info-soft:var(--l-info-soft);
+  --err-1:var(--l-err-1);
+  --err-2:var(--l-err-2);
+  --err-3:var(--l-err-3);
+  --err-4:var(--l-err-4);
+  --err-line:var(--l-err-line);
+  --err-line-strong:var(--l-err-line-strong);
+  --err-ink:var(--l-err-ink);
+  --err-ink-2:var(--l-err-ink-2);
+  --err-ink-3:var(--l-err-ink-3);
+  --warn-1:var(--l-warn-1);
+  --warn-2:var(--l-warn-2);
+  --warn-ink:var(--l-warn-ink);
+  --violet-1:var(--l-violet-1);
+  --seg-bg:color-mix(in srgb,var(--gray) 14%,transparent);
+  --field-bg:color-mix(in srgb,var(--white) 72%,transparent);
+  --field-line:var(--l-field-line);
+  --scrim:color-mix(in srgb,var(--night) 18%,transparent);
+  --ans-hover:color-mix(in srgb,var(--white) 95%,transparent);
+  --glass-bg:linear-gradient(180deg,color-mix(in srgb,var(--white) 82%,transparent),color-mix(in srgb,var(--white) 58%,transparent));
+  --glass-line:color-mix(in srgb,var(--white) 78%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 95%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--white) 35%,transparent),0 12px 32px -14px color-mix(in srgb,var(--shade-ink) 20%,transparent),0 2px 6px -2px color-mix(in srgb,var(--shade-ink) 6%,transparent);
+  --bar-bg:var(--glass-bg);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 80%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--shade) 6%,transparent),0 12px 26px -12px color-mix(in srgb,var(--accent-shadow) 70%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 88%,transparent);
+  --page-bg:var(--fill-1);
+  --sun:none;
+  --moon:block;
+}
+/* Тёмная тема: глубина вместо инверсии. Страница — самый тёмный слой, поверхности и полосы
+   светлее; статусы — приглушённые подложки того же оттенка; стекло почти непрозрачное. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --page:#0A0E14;--surface:#121821;--sheet:#222C3B;
+  --fill-1:#161D27;--fill-2:#19212C;--fill-3:#1C2430;--fill-4:#273142;--fill-5:#3A4558;
+  --line:#252F3E;--line-soft:#1B2330;--line-3:#3A4659;--line-hover:#46546A;--line-ink:#DDE3EA;--line-inv:#C5CDD8;
+  --ink:#E8ECF1;--ink-2:#C3CAD4;--ink-3:#A3ADBB;--ink-4:#95A0AF;--ink-faint:#6E7887;
+  --inv-1:#1B2431;--inv-2:#1B2431;--inv-3:#222C3B;--inv-4:#2D394B;--inv-hover:#34425A;
+  --ok-0:color-mix(in oklab,#9BD43A 5%,#121821);--ok-1:color-mix(in oklab,#9BD43A 7%,#121821);--ok-2:color-mix(in oklab,#9BD43A 9%,#121821);--ok-3:color-mix(in oklab,#9BD43A 11%,#121821);--ok-4:color-mix(in oklab,#9BD43A 17%,#121821);
+  --ok-line:color-mix(in oklab,#9BD43A 26%,#121821);--ok-ink:#B5E07A;--ok-ink-2:#CFE6A6;--ok-ink-3:#D9F2B0;
+  --info-1:color-mix(in oklab,#6E9BE6 10%,#121821);--info-2:color-mix(in oklab,#6E9BE6 14%,#121821);--info-ink:#A9C6F5;--info-ink-2:#C6DAFB;--info-line:#7FA3E3;--info-mid:#5F84BF;--info-soft:#34507D;
+  --err-1:color-mix(in oklab,#FF7A68 7%,#121821);--err-2:color-mix(in oklab,#FF7A68 10%,#121821);--err-3:color-mix(in oklab,#FF7A68 13%,#121821);--err-4:color-mix(in oklab,#FF7A68 17%,#121821);
+  --err-line:color-mix(in oklab,#FF7A68 32%,#121821);--err-line-strong:#FF8A7A;--err-ink:#FF9483;--err-ink-2:#FF9E8F;--err-ink-3:#FFB5A9;
+  --warn-1:color-mix(in oklab,#F2B45A 10%,#121821);--warn-2:color-mix(in oklab,#F2B45A 16%,#121821);--warn-ink:#F2C27A;
+  --violet-1:color-mix(in oklab,#A98BEB 10%,#121821);
+  --seg-bg:color-mix(in srgb,var(--white) 7%,transparent);
+  --field-bg:#0E141C;--field-line:#66748A;
+  --scrim:color-mix(in srgb,var(--shade) 55%,transparent);
+  --ans-hover:#1E2734;
+  --glass-bg:linear-gradient(180deg,#171F2A,#131A23);
+  --glass-line:color-mix(in srgb,var(--white) 8%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 4%,transparent),0 14px 34px -18px color-mix(in srgb,var(--shade) 80%,transparent);
+  --bar-bg:color-mix(in srgb,#121821 92%,transparent);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent),0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 40%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 86%,transparent);
+  --page-bg:var(--page);
+  --sun:block;--moon:none;
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#0A0E14;--surface:#121821;--sheet:#222C3B;
+  --fill-1:#161D27;--fill-2:#19212C;--fill-3:#1C2430;--fill-4:#273142;--fill-5:#3A4558;
+  --line:#252F3E;--line-soft:#1B2330;--line-3:#3A4659;--line-hover:#46546A;--line-ink:#DDE3EA;--line-inv:#C5CDD8;
+  --ink:#E8ECF1;--ink-2:#C3CAD4;--ink-3:#A3ADBB;--ink-4:#95A0AF;--ink-faint:#6E7887;
+  --inv-1:#1B2431;--inv-2:#1B2431;--inv-3:#222C3B;--inv-4:#2D394B;--inv-hover:#34425A;
+  --ok-0:color-mix(in oklab,#9BD43A 5%,#121821);--ok-1:color-mix(in oklab,#9BD43A 7%,#121821);--ok-2:color-mix(in oklab,#9BD43A 9%,#121821);--ok-3:color-mix(in oklab,#9BD43A 11%,#121821);--ok-4:color-mix(in oklab,#9BD43A 17%,#121821);
+  --ok-line:color-mix(in oklab,#9BD43A 26%,#121821);--ok-ink:#B5E07A;--ok-ink-2:#CFE6A6;--ok-ink-3:#D9F2B0;
+  --info-1:color-mix(in oklab,#6E9BE6 10%,#121821);--info-2:color-mix(in oklab,#6E9BE6 14%,#121821);--info-ink:#A9C6F5;--info-ink-2:#C6DAFB;--info-line:#7FA3E3;--info-mid:#5F84BF;--info-soft:#34507D;
+  --err-1:color-mix(in oklab,#FF7A68 7%,#121821);--err-2:color-mix(in oklab,#FF7A68 10%,#121821);--err-3:color-mix(in oklab,#FF7A68 13%,#121821);--err-4:color-mix(in oklab,#FF7A68 17%,#121821);
+  --err-line:color-mix(in oklab,#FF7A68 32%,#121821);--err-line-strong:#FF8A7A;--err-ink:#FF9483;--err-ink-2:#FF9E8F;--err-ink-3:#FFB5A9;
+  --warn-1:color-mix(in oklab,#F2B45A 10%,#121821);--warn-2:color-mix(in oklab,#F2B45A 16%,#121821);--warn-ink:#F2C27A;
+  --violet-1:color-mix(in oklab,#A98BEB 10%,#121821);
+  --seg-bg:color-mix(in srgb,var(--white) 7%,transparent);
+  --field-bg:#0E141C;--field-line:#66748A;
+  --scrim:color-mix(in srgb,var(--shade) 55%,transparent);
+  --ans-hover:#1E2734;
+  --glass-bg:linear-gradient(180deg,#171F2A,#131A23);
+  --glass-line:color-mix(in srgb,var(--white) 8%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 4%,transparent),0 14px 34px -18px color-mix(in srgb,var(--shade) 80%,transparent);
+  --bar-bg:color-mix(in srgb,#121821 92%,transparent);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent),0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 40%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 86%,transparent);
+  --page-bg:var(--page);
+  --sun:block;--moon:none;
+}
+/* theme:end */
+html,body{background:var(--page)}
+.theme-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
+.theme-btn:hover{border-color:var(--ink-3)}.theme-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--sky)}
+.ico-sun{display:var(--sun)}.ico-moon{display:var(--moon)}
+.hdr-r{display:flex;gap:10px;align-items:center}
+body{margin:0;background:var(--page)}
+a{color:var(--ink)}a:hover{color:var(--ink)}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{transition:background-color .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-accent:hover{background:var(--accent-hover) !important}
+.fld{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font:500 16px var(--font-ui);color:var(--ink);background:var(--surface)}
+.fld:focus{outline:none;border-color:var(--line-ink);box-shadow:0 0 0 3px var(--sky)}
+.chk path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s cubic-bezier(.22,1,.36,1) .1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fade{animation:fade .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.chk path{animation:none;stroke-dashoffset:0}.fade{animation:none}}
+
+/* --- Scrollbars --- */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;border:4px solid transparent;background-clip:padding-box;min-height:40px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 36%,transparent);border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:active{background:color-mix(in srgb,var(--ink) 50%,transparent);border:3px solid transparent;background-clip:padding-box}
+@supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 24%,transparent) transparent}}
+/* --- Liquid glass --- */
+.lg-page{--gbg:var(--glass-bg);--gbd:var(--glass-line);--gsh:var(--glass-shadow);--gblur:blur(24px) saturate(180%);
+background:var(--page-bg) !important;background-attachment:fixed !important}
+.lg-page [style*="background: var(--surface); border: 1px solid var(--line)"],.lg-page .card[style*="background: var(--surface)"],.lg-page details[style*="background: var(--surface)"]{background:var(--gbg) !important;border-color:var(--gbd) !important;box-shadow:var(--gsh) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page [style*="border-radius: 24px"]{border-radius:30px !important}
+.lg-page [style*="border-radius: 20px"]{border-radius:26px !important}
+.lg-page .btn{border-radius:999px !important}
+.lg-page .btn-accent{background:linear-gradient(180deg,var(--accent-hi) 0%,var(--accent) 55%,var(--accent-lo) 100%) !important;box-shadow:var(--accent-glow) !important}
+.lg-page .btn-dark{background:linear-gradient(180deg,var(--inv-4),var(--inv-1)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 18%,transparent),0 12px 26px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
+.lg-page .btn-line,.lg-page .btn-ghost-d{border-radius:999px !important}
+.lg-page .fld{border-radius:16px !important;background:var(--field-bg) !important;border-color:var(--field-line) !important}
+.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:3px !important;box-shadow:none !important}
+.lg-page [role="tablist"] button,.lg-page [role="group"] button{border-radius:999px !important}
+.lg-page header{background:transparent !important;border-bottom:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding-top:12px}
+.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 10px 0 22px !important}
+.lg-page .c1,.lg-page .c2,.lg-page .c3{background:linear-gradient(180deg,color-mix(in srgb,var(--night-glass-1) 62%,transparent),color-mix(in srgb,var(--night-glass-2) 50%,transparent)) !important;border-color:color-mix(in srgb,var(--white) 20%,transparent) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-radius:999px !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 22%,transparent),0 14px 30px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
+.lg-page .c1 > span,.lg-page .c2 > span,.lg-page .c3 > span{border-radius:999px !important}
+.lg-page .stats{background:transparent !important;border:none !important;box-shadow:none !important;overflow:visible !important;gap:12px !important}
+.lg-page .stats li{background:var(--gbg) !important;border:1px solid var(--gbd);box-shadow:var(--gsh);border-radius:30px;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page .mcta{left:12px !important;right:12px !important;bottom:12px !important;border-radius:30px;border:1px solid var(--gbd) !important;background:var(--bar-bg) !important;box-shadow:var(--gsh)}
+.lg-page .mmenu{top:84px !important;background:var(--scrim) !important}
+.lg-page .mmenu nav{margin:0 12px;border-radius:30px;background:var(--gbg) !important;border:1px solid var(--gbd) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page .pop{background:var(--gbg) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border-color:var(--gbd) !important;border-radius:22px !important}
+.lg-page .opt{border-radius:20px !important}
+@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 6px 0 14px !important}}
+.chk-in{position:absolute;top:2px;left:2px;opacity:0;width:1px;height:1px;pointer-events:none}
+.chk-box{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--white) 38%,transparent);background:color-mix(in srgb,var(--white) 6%,transparent);display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.chk-in:not(:checked) + .chk-box svg{opacity:0;transform:scale(.6)}.chk-box svg{transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
+.chk-in:checked + .chk-box{background:linear-gradient(180deg,var(--accent-hi),var(--accent));border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 75%,transparent)}
+.chk-in:checked + .chk-box svg{opacity:1;transform:none}
+.chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
+label:hover > .chk-box{border-color:color-mix(in srgb,var(--white) 65%,transparent)}
+@media (prefers-reduced-motion:reduce){.chk-box,.chk-box svg{transition:none}}
+@media (max-width:1023px){.report{order:-1}}
+@media (max-width:767px){[style*="max-width: 1264px"]{padding-left:20px !important;padding-right:20px !important}header [style*="height: 64px"]{height:auto !important;min-height:64px;padding-top:10px !important;padding-bottom:10px !important;flex-wrap:wrap}[style*="height: 900px"]{height:520px !important;padding:16px !important}}
+@media (max-width:767px){header .timer{display:none !important}}
+@media (max-width:767px){.step-label{display:none !important}}
+@media (max-width:767px){ol[aria-label="Шаги оформления"]>li{flex:none !important}ol[aria-label="Шаги оформления"]>li[aria-current="step"]{flex:1 1 auto !important}li[aria-current="step"] .step-label{display:flex !important}}
+.mstep{display:flex;flex-direction:column;gap:2px}
+@media (max-width:767px){header [style*="background: var(--info-1)"]{display:none !important}}
+header .theme-btn,header .menu-btn{width:40px !important;height:40px !important;border-radius:999px !important;background:transparent !important;border-color:transparent !important;color:var(--ink)}header .theme-btn:hover,header .menu-btn:hover{background:var(--fill-1) !important}
+/* polish:begin — этап 1 */
+html,body{overflow-x:clip}
+.btn-accent,.btn-dark,.btn-ghost-d,.btn-line,.nav a,[role="tab"],button.ans[style^="height"]{white-space:nowrap}
+@media (max-width:359px){[role="tab"]{gap:6px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p,li,dd{text-wrap:pretty}
+.stats .big{font-variant-numeric:tabular-nums}
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed}
+.lg-page .btn-accent:disabled,.btn-accent:disabled{background:var(--night-5) !important;color:var(--night-ink-3) !important;box-shadow:none !important}
+.chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
+label:has(> .chk-in:focus-visible){outline:2px solid var(--sky);outline-offset:4px;border-radius:8px}
+a.btn.full-m{white-space:nowrap}
+@media (max-width:1023px){.nav{display:none !important}.menu-btn{display:inline-flex !important}}
+/* polish:end */
+</style>
+
+<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:6px 10px;border-radius:999px;opacity:.85;pointer-events:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div class="lg-page" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh">
+
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1264px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; color: var(--ink)">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--night)"></rect><path d="M10.5 7.5h7l5 5v11a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M17.5 7.5v5h5" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M12.5 15.5h5.5M12.5 18.5h3.5" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--night-ink-4)"></path><circle cx="22.5" cy="22.5" r="5.5" stroke-width="1.5" style="fill: var(--accent); stroke: var(--night)"></circle><path d="M20.2 22.6l1.6 1.6 3-3.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"></path></svg>
+Оформление</a>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: flex-end">
+<span class="timer" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); font-weight: 600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Файлы удалятся через 23 ч 41 мин</span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--info-1); color: var(--info-ink); font-size: 13px; font-weight: 700">Демонстрация</span><button type="button" class="theme-btn" onclick="{{toggleTheme}}" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1264px; margin: 0 auto; padding: 28px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+
+<ol aria-label="Шаги оформления" style="margin: 0; padding: 6px; list-style: none; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px">
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--inv-2); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 1</span><span style="font-size: 14px; font-weight: 800">Файл</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--inv-2); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 2</span><span style="font-size: 14px; font-weight: 800">Требования</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--inv-2); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 3</span><span style="font-size: 14px; font-weight: 800">Проверка структуры</span></span></li>
+<li aria-current="step" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--ok-1); box-shadow: inset 0 0 0 1.5px var(--line-ink)">
+<span class="tone-light" style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night)"><path d="M4 6h9M4 12h6M4 18h9"></path><path d="M15.5 13.5l2 2 4-4.5"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 4</span><span style="font-size: 14px; font-weight: 800">Результат и оплата</span></span></li>
+</ol>
+<p class="mstep" style="margin: -14px 0 0; font-size: 14px; line-height: 1.45"><span style="font-weight: 800">Шаг 4 из 4: результат и оплата</span><span style="color: var(--ink-3); font-weight: 500">Работа оформлена. Посмотрите, что исправлено, и скачайте файл после оплаты.</span></p>
+
+<div role="status" aria-live="polite" style="display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; font-size: 14px; font-weight: 600">
+<span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ok-ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Проверяем файл</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ok-ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Применяем параметры</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ok-ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Проверяем результат</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ok-ink)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Предпросмотр готов</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<section aria-labelledby="pv-h" style="flex: 999 1 560px; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-bottom: 1px solid var(--line)">
+<h2 id="pv-h" style="margin: 0; font-size: 16px; font-weight: 800">Предпросмотр результата, стр. 1–3 из 34</h2>
+<div style="display: flex; gap: 6px">
+<button type="button" aria-label="Уменьшить" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="stroke: var(--ink)"><path d="M5 12h14"></path></svg></button>
+<button type="button" aria-label="Увеличить" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="stroke: var(--ink)"><path d="M5 12h14M12 5v14"></path></svg></button>
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font: 600 14px var(--font-ui); color: var(--ink); cursor: pointer">По ширине</button>
+</div>
+</div>
+<div style="background: var(--fill-3); padding: 28px; height: 900px; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 24px">
+<div class="tone-light" style="width: 100%; max-width: 560px; aspect-ratio: 210 / 297; flex: none; background: var(--surface); box-shadow: 0 6px 24px color-mix(in srgb,var(--shade-ink) 12%,transparent); padding: 9% 7% 7% 13%; font-family: var(--font-doc); color: var(--ink); font-size: 12px; line-height: 1.5; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0 0 6px; text-align: center; font-weight: 700; font-size: 13px; text-transform: uppercase">Содержание</p>
+<p style="margin: 0; display: flex; justify-content: space-between">Введение<span>3</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between">1 Теоретические основы<span>5</span></p>
+<p style="margin: 0 0 0 1.25em; display: flex; justify-content: space-between">1.1 Обзор подходов<span>5</span></p>
+<p style="margin: 0 0 0 1.25em; display: flex; justify-content: space-between">1.2 Требования к оформлению<span>9</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between">2 Практическая часть<span>14</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between">Заключение<span>29</span></p>
+<p style="margin: 0; display: flex; justify-content: space-between">Список источников<span>31</span></p>
+<span style="margin-top: auto; text-align: center; font-size: 11px">2</span>
+</div>
+<div class="tone-light" style="width: 100%; max-width: 560px; aspect-ratio: 210 / 297; flex: none; background: var(--surface); box-shadow: 0 6px 24px color-mix(in srgb,var(--shade-ink) 12%,transparent); padding: 9% 7% 7% 13%; font-family: var(--font-doc); color: var(--ink); font-size: 12px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0 0 8px; text-align: center; font-weight: 700; font-size: 13px; text-transform: uppercase; position: relative">Введение</p>
+<p style="margin: 0; text-indent: 1.25em; text-align: justify">Актуальность темы исследования обусловлена ростом объёма данных, которые требуется обрабатывать в учебных организациях. Единые требования к оформлению упрощают проверку работ.</p>
+<p style="margin: 0; text-indent: 1.25em; text-align: justify">Целью работы является разработка подхода к единообразному оформлению текстовых документов. Для достижения цели поставлены задачи, перечисленные ниже.</p>
+<p style="margin: 0; text-indent: 1.25em; text-align: justify; outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 2px">Формула (1) сохранена без изменения оформления.</p>
+<span aria-hidden="true" style="align-self: flex-end; margin-top: -2px; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 4px; border-radius: 999px; background: var(--warn-1); color: var(--warn-ink); font: 700 10px var(--font-ui)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>Требует проверки</span>
+<span style="margin-top: auto; text-align: center; font-size: 11px">3</span>
+</div>
+</div>
+</section>
+
+<aside class="report" aria-labelledby="rep-h" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="rep-h" style="margin: 0; font-size: 18px; font-weight: 800">Отчёт</h2>
+<div role="group" aria-label="Фильтр замечаний" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{f.pressed}}" aria-label="{{f.aria}}" title="{{f.aria}}" onClick="{{f.pick}}" style="height: 44px; padding: 0 8px; border-radius: 12px; font: 700 13px var(--font-ui); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; {{f.style}}"><sc-if value="{{f.isFixed}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if><sc-if value="{{f.isCheck}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if><sc-if value="{{f.isUnsup}}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></sc-if>{{f.label}}<span style="min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb,var(--slate) 18%,transparent); font-size: 12px; display: inline-flex; align-items: center; justify-content: center">{{f.count}}</span></button>
+</sc-for>
+</div>
+<ul style="margin: 0; padding: 0 4px 0 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<li class="fade" style="border: 1px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center">
+<span style="font-size: 14px; font-weight: 700">{{it.type}}</span>
+<span style="display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; {{it.badge}}"><sc-if value="{{it.isFixed}}" hint-placeholder-val="{{ true }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if><sc-if value="{{it.isCheck}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></sc-if><sc-if value="{{it.isUnsup}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg></sc-if>{{it.status}}</span>
+</div>
+<span style="font-size: 13px; color: var(--ink-3)">{{it.where}}</span>
+<span style="font-size: 14px; line-height: 1.45">{{it.text}}</span>
+</li>
+</sc-for>
+</ul>
+</div>
+
+<sc-if value="{{unpaid}}" hint-placeholder-val="{{ true }}">
+<div style="background: var(--inv-1); color: var(--white); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700">К оплате</span><span style="font-size: 32px; font-weight: 800">250 ₽</span></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--night-ink-2)">Исправленный DOCX и отчёт. Скачивание доступно до удаления файлов, повторно — бесплатно.</p>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="em" style="font-size: 14px; font-weight: 600">Email для чека и доступа к заказу</label>
+<input id="em" class="fld" type="email" autocomplete="email" placeholder="name@example.com">
+</div>
+<label style="position: relative; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer"><input class="chk-in" type="checkbox" checked="{{agreed}}" onChange="{{toggleAgree}}"><span class="chk-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"><path d="M5 12l5 5 9-10"></path></svg></span><span>Принимаю <a href="#" style="color: var(--accent)">условия услуги</a> и <a href="#" style="color: var(--accent)">политику обработки данных</a></span></label>
+<label style="position: relative; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--night-ink-2); cursor: pointer"><input class="chk-in" type="checkbox"><span class="chk-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"><path d="M5 12l5 5 9-10"></path></svg></span>Получать новости сервиса (необязательно)</label>
+<button type="button" class="btn btn-accent tone-light" onClick="{{pay}}" disabled="{{payDisabled}}" style="height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: var(--night); font: 700 16px var(--font-ui); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; {{payStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path><path d="M12 14.5v2"></path></svg>Оплатить 250 ₽</button>
+<span style="font-size: 13px; color: var(--night-ink-3)">Изменённый файл или другой профиль — новый расчёт.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{paid}}" hint-placeholder-val="{{ false }}">
+<div role="status" class="fade" style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px; align-items: center">
+<span class="tone-light" style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="chk" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night)"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 17px">Оплата подтверждена</span><span style="font-size: 13px; color: var(--ink-3)">Демонстрация: без реального платежа</span></div>
+</div>
+<span title="kursovaya_rabota_final_ispravlennaya_v3_oformleno.docx" style="font-size: 14px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">kursovaya_rabota_final_ispravlennaya_v3_oformleno.docx</span>
+<button type="button" class="btn btn-accent tone-light" style="height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: var(--night); font: 700 16px var(--font-ui); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Скачать DOCX</button>
+<button type="button" class="btn" style="height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--err-ink); font: 700 14px var(--font-ui); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"></path><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"></path></svg>Удалить файлы</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</div>
+</div>
+</template>
+<div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all', agreed: false, paid: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const B = {
+      fixed: { status: 'Исправлено', badge: 'background: var(--ok-2); color: var(--ok-ink)' },
+      check: { status: 'Требует проверки', badge: 'background: var(--warn-1); color: var(--warn-ink)' },
+      unsup: { status: 'Не поддерживается', badge: 'background: var(--fill-2); color: var(--ink-2)' }
+    };
+    const all = [
+      { k: 'fixed', type: 'Основной текст', where: 'Весь документ', text: 'Times New Roman 14 pt, интервал 1,5, отступ 1,25 см' },
+      { k: 'fixed', type: 'Заголовки', where: '12 заголовков', text: 'Первый уровень по центру прописными, второй — с абзацного отступа' },
+      { k: 'fixed', type: 'Номера страниц', where: 'Со стр. 2', text: 'Внизу по центру, титульный лист без номера' },
+      { k: 'check', type: 'Формула', where: 'Стр. 3, формула (1)', text: 'Сохранена без изменений, проверьте оформление вручную' },
+      { k: 'check', type: 'Источники', where: 'Стр. 31–33', text: 'Библиографические описания не изменялись' },
+      { k: 'unsup', type: 'Перекрёстные ссылки', where: 'Стр. 18', text: 'Ссылка на рисунок оставлена как текст' }
+    ];
+    const count = (k) => all.filter((x) => x.k === k).length;
+    const defs = [
+      { id: 'all', label: 'Все', aria: 'Все замечания', count: all.length },
+      { id: 'fixed', label: '', aria: 'Исправлено', count: count('fixed') },
+      { id: 'check', label: '', aria: 'Требует проверки', count: count('check') },
+      { id: 'unsup', label: '', aria: 'Не поддерживается', count: count('unsup') }
+    ].map((d) => ({ ...d, isFixed: d.id === 'fixed', isCheck: d.id === 'check', isUnsup: d.id === 'unsup' }));
+    return {
+      filters: defs.map((d) => ({
+        ...d,
+        pressed: s.filter === d.id ? 'true' : 'false',
+        style: s.filter === d.id ? 'background: var(--inv-1); color: var(--white); border: 1px solid var(--line-inv)' : 'background: var(--surface); color: var(--ink); border: 1px solid var(--line)',
+        pick: () => this.setState({ filter: d.id })
+      })),
+      items: all.filter((x) => s.filter === 'all' || x.k === s.filter).map((x) => ({ ...x, ...B[x.k], isFixed: x.k === 'fixed', isCheck: x.k === 'check', isUnsup: x.k === 'unsup' })),
+      agreed: s.agreed,
+      toggleAgree: () => this.setState({ agreed: !s.agreed }),
+      payDisabled: !s.agreed,
+      payStyle: s.agreed ? 'background: var(--accent); color: var(--night)' : 'background: var(--night-5); color: var(--night-ink-3); cursor: not-allowed',
+      pay: () => { if (s.agreed) this.setState({ paid: true }); },
+      paid: s.paid,
+      unpaid: !s.paid
+    };
+  }
+}
+
+function __toggleTheme() {
+  var r = document.documentElement, cur = r.getAttribute('data-theme');
+  if (!cur) cur = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+}
+(function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+(function () {
+  var rv = Component.prototype.renderVals;
+  Component.prototype.renderVals = function () { var v = (rv ? rv.call(this) : null) || {}; v.toggleTheme = __toggleTheme; return v; };
+})();
+
+window.dcMount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>

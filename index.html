@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Оформление работ по требованиям: демо</title>
+<meta name="description" content="Оформление курсовой или ВКР по требованиям кафедры: загрузите DOCX, проверьте изменения до оплаты и скачайте исправленный файл.">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · checked: 2026-11-30 · genre: modern-minimal (inferred)
+ * floor: 3 open (19 Russian grammatical dash, 62 unchecked-state tick, 73 result report list) · fixed: 2a, 26a, 34, 40, 48, 49a, 54, 58, 63, 67, 7a, 26b, F6, F23, F26 · structural: printed (8, 9, 39b, 42, 44c, 59, 73, 80)
+ * built: the project · redesign: full (Main), polish (app) · shape: Bento Grid · draw: b1a9ad · hero: Stage · nav: slab · footer: mast · job: try · v2.0.0 */
+/* Hallmark · dropped togglePause, #pain, #pain-h, «Работа готова, а оформление — нет», «Один и тот же документ — до и после обработки», «Четыре шага от черновика к готовому файлу», the steps row, the stats row · the drawn demo animation and its pause gave way to real formatter output; step and stats facts moved to «Как это работает» and the price spec */
+/* Hallmark · waive 75 · leading 1.15 is inside the Исходный DOCX sample («Актуальность темы исследования», Arial) · it shows the broken DOCX formatting the service fixes */
+/* Hallmark · waive 72 · the 2px/6px boxes are highlights over lines of the Исходный DOCX sample («Актуальность темы исследования») · they mark changed lines inside the DOCX sample, not UI text */
+/* Hallmark · dismissed 19 · the flagged dash is the Russian grammatical тире between subject and predicate, which Russian punctuation requires */
+/* Hallmark · dismissed 62 · the tick inside .chk-box is hidden until its checkbox is :checked, a pure-CSS state (.chk-in:checked + .chk-box svg), not a script reveal */
+
+/* theme:begin */
+/* Тема «Оформление» — единственное место, где заданы цвета.
+   Светлые значения совпадают с макетами P0; тёмная палитра спроектирована отдельно.
+   Константы (night, accent, …) одинаковы в обеих темах; .tone-light возвращает светлые
+   значения внутри «бумаги» документа и на акцентных плашках. Вставляется в макеты tools/retheme.py. */
+:root{
+  --white:#FFFFFF;--shade:#05080C;--shade-ink:#151A23;--gray:#767680;--slate:#7F8A99;
+  --night:#121A24;--night-0:#0F161F;--night-1:#131C27;--night-2:#142033;--night-3:#1E2834;--night-4:#233042;--night-5:#2A3646;--night-6:#3A4554;
+  --night-glass-1:#2C384A;--night-glass-2:#161E2A;
+  --night-ink-2:#C9D1DC;--night-ink-3:#9AA5B4;--night-ink-4:#8B97A8;
+  --accent:#C5F66A;--accent-hi:#DCFF96;--accent-lo:#B2E852;--accent-hover:#B4EA52;--accent-mid:#A9DB4C;--accent-deep:#9BD43A;--accent-pale:#E9FBC9;
+  --accent-ink:#121A24;--accent-shadow:#699B14;
+  --font-ui:Manrope,system-ui,sans-serif;--font-doc:'Times New Roman',Times,serif;--font-doc-alt:Arial,sans-serif;
+  --sky:#A9C9FF;--blue:#4A7BD0;--amber:#E8A33B;--coral:#E85040;--coral-2:#FF9C8C;--coral-3:#FF7864;--coral-ink:#FFD3CC;
+}
+:root{
+  /* светлые значения — константы; :root и .tone-light ссылаются на них */
+  --l-page:#F7F8FA;--l-surface:#FFFFFF;--l-sheet:#FFFFFF;--l-fill-1:#F2F4F7;--l-fill-2:#EEF0F3;--l-fill-3:#E9ECF1;--l-fill-4:#DCE1E8;--l-fill-5:#C4CBD5;--l-line:#DCE1E8;--l-line-soft:#EEF0F3;--l-line-3:#B8C1CD;--l-line-hover:#C9D3E0;--l-line-ink:#151A23;--l-line-inv:#121A24;--l-ink:#151A23;--l-ink-2:#3D4553;--l-ink-3:#596273;--l-ink-4:#6B7482;--l-ink-faint:#6B7482;--l-field-line:#7C8695;--l-inv-1:#121A24;--l-inv-2:#151A23;--l-inv-3:#1C2633;--l-inv-4:#2C3849;--l-inv-hover:#0A0F16;--l-ok-0:#FAFFF2;--l-ok-1:#F4FDE4;--l-ok-2:#F0FADF;--l-ok-3:#ECF8D6;--l-ok-4:#DDF5B4;--l-ok-line:#E2F3C4;--l-ok-ink:#2E5A12;--l-ok-ink-2:#2F3B1E;--l-ok-ink-3:#1F3A0C;--l-info-1:#EAF1FF;--l-info-2:#E2EBFF;--l-info-ink:#2B4C86;--l-info-ink-2:#1F3A68;--l-info-line:#4A7BD0;--l-info-mid:#7FA4E0;--l-info-soft:#BFD3F5;--l-err-1:#FFF8F7;--l-err-2:#FDECEA;--l-err-3:#FFE7E3;--l-err-4:#FFD9D4;--l-err-line:#F3C1BB;--l-err-line-strong:#B42318;--l-err-ink:#B42318;--l-err-ink-2:#9F1F12;--l-err-ink-3:#7A1A12;--l-warn-1:#FFF1DB;--l-warn-2:#FFE3B8;--l-warn-ink:#8A5300;--l-violet-1:#F1E8FF;
+}
+:root,.tone-light{
+  color-scheme:light;
+  --page:var(--l-page);
+  --surface:var(--l-surface);
+  --sheet:var(--l-sheet);
+  --fill-1:var(--l-fill-1);
+  --fill-2:var(--l-fill-2);
+  --fill-3:var(--l-fill-3);
+  --fill-4:var(--l-fill-4);
+  --fill-5:var(--l-fill-5);
+  --line:var(--l-line);
+  --line-soft:var(--l-line-soft);
+  --line-3:var(--l-line-3);
+  --line-hover:var(--l-line-hover);
+  --line-ink:var(--l-line-ink);
+  --line-inv:var(--l-line-inv);
+  --ink:var(--l-ink);
+  --ink-2:var(--l-ink-2);
+  --ink-3:var(--l-ink-3);
+  --ink-4:var(--l-ink-4);
+  --ink-faint:var(--l-ink-faint);
+  --inv-1:var(--l-inv-1);
+  --inv-2:var(--l-inv-2);
+  --inv-3:var(--l-inv-3);
+  --inv-4:var(--l-inv-4);
+  --inv-hover:var(--l-inv-hover);
+  --ok-0:var(--l-ok-0);
+  --ok-1:var(--l-ok-1);
+  --ok-2:var(--l-ok-2);
+  --ok-3:var(--l-ok-3);
+  --ok-4:var(--l-ok-4);
+  --ok-line:var(--l-ok-line);
+  --ok-ink:var(--l-ok-ink);
+  --ok-ink-2:var(--l-ok-ink-2);
+  --ok-ink-3:var(--l-ok-ink-3);
+  --info-1:var(--l-info-1);
+  --info-2:var(--l-info-2);
+  --info-ink:var(--l-info-ink);
+  --info-ink-2:var(--l-info-ink-2);
+  --info-line:var(--l-info-line);
+  --info-mid:var(--l-info-mid);
+  --info-soft:var(--l-info-soft);
+  --err-1:var(--l-err-1);
+  --err-2:var(--l-err-2);
+  --err-3:var(--l-err-3);
+  --err-4:var(--l-err-4);
+  --err-line:var(--l-err-line);
+  --err-line-strong:var(--l-err-line-strong);
+  --err-ink:var(--l-err-ink);
+  --err-ink-2:var(--l-err-ink-2);
+  --err-ink-3:var(--l-err-ink-3);
+  --warn-1:var(--l-warn-1);
+  --warn-2:var(--l-warn-2);
+  --warn-ink:var(--l-warn-ink);
+  --violet-1:var(--l-violet-1);
+  --seg-bg:color-mix(in srgb,var(--gray) 14%,transparent);
+  --field-bg:color-mix(in srgb,var(--white) 72%,transparent);
+  --field-line:var(--l-field-line);
+  --scrim:color-mix(in srgb,var(--night) 18%,transparent);
+  --ans-hover:color-mix(in srgb,var(--white) 95%,transparent);
+  --glass-bg:linear-gradient(180deg,color-mix(in srgb,var(--white) 82%,transparent),color-mix(in srgb,var(--white) 58%,transparent));
+  --glass-line:color-mix(in srgb,var(--white) 78%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 95%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--white) 35%,transparent),0 12px 32px -14px color-mix(in srgb,var(--shade-ink) 20%,transparent),0 2px 6px -2px color-mix(in srgb,var(--shade-ink) 6%,transparent);
+  --bar-bg:var(--glass-bg);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 80%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--shade) 6%,transparent),0 12px 26px -12px color-mix(in srgb,var(--accent-shadow) 70%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 88%,transparent);
+  --page-bg:var(--fill-1);
+  --sun:none;
+  --moon:block;
+}
+/* Тёмная тема: глубина вместо инверсии. Страница — самый тёмный слой, поверхности и полосы
+   светлее; статусы — приглушённые подложки того же оттенка; стекло почти непрозрачное. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --page:#0A0E14;--surface:#121821;--sheet:#222C3B;
+  --fill-1:#161D27;--fill-2:#19212C;--fill-3:#1C2430;--fill-4:#273142;--fill-5:#3A4558;
+  --line:#252F3E;--line-soft:#1B2330;--line-3:#3A4659;--line-hover:#46546A;--line-ink:#DDE3EA;--line-inv:#C5CDD8;
+  --ink:#E8ECF1;--ink-2:#C3CAD4;--ink-3:#A3ADBB;--ink-4:#95A0AF;--ink-faint:#6E7887;
+  --inv-1:#1B2431;--inv-2:#1B2431;--inv-3:#222C3B;--inv-4:#2D394B;--inv-hover:#34425A;
+  --ok-0:color-mix(in oklab,#9BD43A 5%,#121821);--ok-1:color-mix(in oklab,#9BD43A 7%,#121821);--ok-2:color-mix(in oklab,#9BD43A 9%,#121821);--ok-3:color-mix(in oklab,#9BD43A 11%,#121821);--ok-4:color-mix(in oklab,#9BD43A 17%,#121821);
+  --ok-line:color-mix(in oklab,#9BD43A 26%,#121821);--ok-ink:#B5E07A;--ok-ink-2:#CFE6A6;--ok-ink-3:#D9F2B0;
+  --info-1:color-mix(in oklab,#6E9BE6 10%,#121821);--info-2:color-mix(in oklab,#6E9BE6 14%,#121821);--info-ink:#A9C6F5;--info-ink-2:#C6DAFB;--info-line:#7FA3E3;--info-mid:#5F84BF;--info-soft:#34507D;
+  --err-1:color-mix(in oklab,#FF7A68 7%,#121821);--err-2:color-mix(in oklab,#FF7A68 10%,#121821);--err-3:color-mix(in oklab,#FF7A68 13%,#121821);--err-4:color-mix(in oklab,#FF7A68 17%,#121821);
+  --err-line:color-mix(in oklab,#FF7A68 32%,#121821);--err-line-strong:#FF8A7A;--err-ink:#FF9483;--err-ink-2:#FF9E8F;--err-ink-3:#FFB5A9;
+  --warn-1:color-mix(in oklab,#F2B45A 10%,#121821);--warn-2:color-mix(in oklab,#F2B45A 16%,#121821);--warn-ink:#F2C27A;
+  --violet-1:color-mix(in oklab,#A98BEB 10%,#121821);
+  --seg-bg:color-mix(in srgb,var(--white) 7%,transparent);
+  --field-bg:#0E141C;--field-line:#66748A;
+  --scrim:color-mix(in srgb,var(--shade) 55%,transparent);
+  --ans-hover:#1E2734;
+  --glass-bg:linear-gradient(180deg,#171F2A,#131A23);
+  --glass-line:color-mix(in srgb,var(--white) 8%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 4%,transparent),0 14px 34px -18px color-mix(in srgb,var(--shade) 80%,transparent);
+  --bar-bg:color-mix(in srgb,#121821 92%,transparent);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent),0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 40%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 86%,transparent);
+  --page-bg:var(--page);
+  --sun:block;--moon:none;
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#0A0E14;--surface:#121821;--sheet:#222C3B;
+  --fill-1:#161D27;--fill-2:#19212C;--fill-3:#1C2430;--fill-4:#273142;--fill-5:#3A4558;
+  --line:#252F3E;--line-soft:#1B2330;--line-3:#3A4659;--line-hover:#46546A;--line-ink:#DDE3EA;--line-inv:#C5CDD8;
+  --ink:#E8ECF1;--ink-2:#C3CAD4;--ink-3:#A3ADBB;--ink-4:#95A0AF;--ink-faint:#6E7887;
+  --inv-1:#1B2431;--inv-2:#1B2431;--inv-3:#222C3B;--inv-4:#2D394B;--inv-hover:#34425A;
+  --ok-0:color-mix(in oklab,#9BD43A 5%,#121821);--ok-1:color-mix(in oklab,#9BD43A 7%,#121821);--ok-2:color-mix(in oklab,#9BD43A 9%,#121821);--ok-3:color-mix(in oklab,#9BD43A 11%,#121821);--ok-4:color-mix(in oklab,#9BD43A 17%,#121821);
+  --ok-line:color-mix(in oklab,#9BD43A 26%,#121821);--ok-ink:#B5E07A;--ok-ink-2:#CFE6A6;--ok-ink-3:#D9F2B0;
+  --info-1:color-mix(in oklab,#6E9BE6 10%,#121821);--info-2:color-mix(in oklab,#6E9BE6 14%,#121821);--info-ink:#A9C6F5;--info-ink-2:#C6DAFB;--info-line:#7FA3E3;--info-mid:#5F84BF;--info-soft:#34507D;
+  --err-1:color-mix(in oklab,#FF7A68 7%,#121821);--err-2:color-mix(in oklab,#FF7A68 10%,#121821);--err-3:color-mix(in oklab,#FF7A68 13%,#121821);--err-4:color-mix(in oklab,#FF7A68 17%,#121821);
+  --err-line:color-mix(in oklab,#FF7A68 32%,#121821);--err-line-strong:#FF8A7A;--err-ink:#FF9483;--err-ink-2:#FF9E8F;--err-ink-3:#FFB5A9;
+  --warn-1:color-mix(in oklab,#F2B45A 10%,#121821);--warn-2:color-mix(in oklab,#F2B45A 16%,#121821);--warn-ink:#F2C27A;
+  --violet-1:color-mix(in oklab,#A98BEB 10%,#121821);
+  --seg-bg:color-mix(in srgb,var(--white) 7%,transparent);
+  --field-bg:#0E141C;--field-line:#66748A;
+  --scrim:color-mix(in srgb,var(--shade) 55%,transparent);
+  --ans-hover:#1E2734;
+  --glass-bg:linear-gradient(180deg,#171F2A,#131A23);
+  --glass-line:color-mix(in srgb,var(--white) 8%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 4%,transparent),0 14px 34px -18px color-mix(in srgb,var(--shade) 80%,transparent);
+  --bar-bg:color-mix(in srgb,#121821 92%,transparent);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent),0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 40%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 86%,transparent);
+  --page-bg:var(--page);
+  --sun:block;--moon:none;
+}
+/* theme:end */
+html,body{background:var(--page)}
+.theme-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
+.theme-btn:hover{border-color:var(--ink-3)}.theme-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--sky)}
+.ico-sun{display:var(--sun)}.ico-moon{display:var(--moon)}
+.hdr-r{display:flex;gap:10px;align-items:center}
+body{margin:0;background:var(--page)}
+a{color:var(--ink)}a:hover{color:var(--ink)}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{transition:background-color .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn .arr{transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-accent:hover{background:var(--accent-hover) !important}
+.btn-ghost-d:hover{background:color-mix(in srgb,var(--white) 8%,transparent) !important;border-color:color-mix(in srgb,var(--white) 40%,transparent) !important}
+.nav a{transition:color .15s}.nav a:hover{color:var(--ink) !important}
+.card{transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);border-color:var(--line-hover) !important;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--shade-ink) 22%,transparent)}}
+.fadeup{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fixX{0%,18%{transform:translateX(var(--dx))}42%,88%{transform:translateX(0)}100%{transform:translateX(var(--dx))}}
+@keyframes fixH{0%,18%{transform:translateX(-36px) scale(1.14)}42%,88%{transform:none}100%{transform:translateX(-36px) scale(1.14)}}
+@keyframes gap{0%,18%{transform:translateY(var(--dy))}42%,88%{transform:none}100%{transform:translateY(var(--dy))}}
+@keyframes chk{0%,46%{opacity:0;transform:translateY(8px)}54%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes guide{0%,24%{opacity:0}38%,90%{opacity:1}100%{opacity:0}}
+@keyframes glow{0%,30%{opacity:0}42%,60%{opacity:1}75%,100%{opacity:0}}
+@keyframes blobA{0%,100%{transform:translate(0,0)}50%{transform:translate(80px,40px)}}
+@keyframes blobB{0%,100%{transform:translate(0,0)}50%{transform:translate(-70px,-50px)}}
+.l{animation:fixX 7s cubic-bezier(.22,1,.36,1) infinite}
+.h{animation:fixH 7s cubic-bezier(.22,1,.36,1) infinite;transform-origin:left center}
+.g{animation:gap 7s cubic-bezier(.22,1,.36,1) infinite}
+.c1{animation:chk 7s cubic-bezier(.22,1,.36,1) infinite}
+.c2{animation:chk 7s cubic-bezier(.22,1,.36,1) infinite .25s}
+.c3{animation:chk 7s cubic-bezier(.22,1,.36,1) infinite .5s}
+.gd{animation:guide 7s ease infinite}
+.gl{animation:glow 7s ease infinite}
+.blob{display:none}
+@media (min-width:1024px){.blob{display:block}.ba-tabs{display:none !important}}
+.blob-a{animation:blobA 20s ease-in-out infinite}
+.blob-b{animation:blobB 24s ease-in-out infinite}
+.paused .l,.paused .h,.paused .g,.paused .c1,.paused .c2,.paused .c3,.paused .gd,.paused .gl,.paused .blob-a,.paused .blob-b{animation-play-state:paused}
+.reduced .l,.reduced .h,.reduced .g,.reduced .gl,.reduced .blob-a,.reduced .blob-b,.reduced .fadeup{animation:none}
+.reduced .c1,.reduced .c2,.reduced .c3,.reduced .gd{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.l,.h,.g,.gl,.blob-a,.blob-b,.fadeup{animation:none !important}.c1,.c2,.c3,.gd{animation:none !important;opacity:1}}
+@media (max-width:767px){.hide-m{display:none !important}.nav{display:none !important}.full-m{width:100%;justify-content:center}.callouts{position:static !important;margin-top:16px}}
+@media (min-width:768px){.menu-btn{display:none !important}}
+@media (min-width:1024px){.sticky-d{position:sticky;top:104px;align-self:flex-start}}
+.steps .card{position:relative}
+.tear{animation:tear .7s cubic-bezier(.45,0,.7,.2) forwards}
+@keyframes tear{0%{transform:none}28%{transform:translateY(5px) rotate(1.2deg)}100%{transform:translate(16px,130px) rotate(8deg);opacity:0}}
+.mcta{display:none}
+@media (max-width:767px){.mcta{display:flex}footer{padding-bottom:96px}}
+.btn-dark:hover{background:var(--inv-hover) !important}
+@media (max-width:767px){
+[style*="max-width: 1264px"]{padding-left:20px !important;padding-right:20px !important}
+section[style*="padding: 120px 32px"]{padding-top:72px !important}
+#faq{padding-bottom:72px !important}
+[style*="padding: 112px 32px 120px"]{padding-top:72px !important;padding-bottom:80px !important}
+[style*="padding: 104px 32px 152px"]{padding-top:40px !important;padding-bottom:112px !important;gap:40px !important}
+header [style*="height: 72px"]{height:64px !important}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+.stats li{padding:18px 16px !important;flex-direction:column;align-items:flex-start !important;gap:10px !important}
+.stats li > span:first-child{width:36px !important;height:36px !important;border-radius:10px !important}
+.stats .big{font-size:26px !important}
+.ticket-pad{padding-left:22px !important;padding-right:22px !important}
+.mplay-off .l,.mplay-off .h,.mplay-off .g,.mplay-off .gl{animation:none !important}
+.mplay-off .c1,.mplay-off .c2,.mplay-off .c3,.mplay-off .gd{animation:none !important;opacity:1}
+}
+@media (min-width:768px){.mmenu{display:none !important}}
+section[id]{scroll-margin-top:80px}
+.mcta{transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.mcta-off{transform:translateY(110%)}
+.mlink{transition:background-color .15s}.mlink:hover{background:var(--page)}
+
+/* --- Scrollbars --- */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;border:4px solid transparent;background-clip:padding-box;min-height:40px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 36%,transparent);border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:active{background:color-mix(in srgb,var(--ink) 50%,transparent);border:3px solid transparent;background-clip:padding-box}
+@supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 24%,transparent) transparent}}
+/* --- Liquid glass --- */
+.lg-page{--gbg:var(--glass-bg);--gbd:var(--glass-line);--gsh:var(--glass-shadow);--gblur:blur(24px) saturate(180%);
+background:var(--page-bg) !important;background-attachment:fixed !important}
+.lg-page [style*="background: var(--surface); border: 1px solid var(--line)"],.lg-page .card[style*="background: var(--surface)"],.lg-page details[style*="background: var(--surface)"]{background:var(--gbg) !important;border-color:var(--gbd) !important;box-shadow:var(--gsh) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page [style*="border-radius: 24px"]{border-radius:30px !important}
+.lg-page [style*="border-radius: 20px"]{border-radius:26px !important}
+.lg-page .btn{border-radius:999px !important}
+.lg-page .btn-accent{background:linear-gradient(180deg,var(--accent-hi) 0%,var(--accent) 55%,var(--accent-lo) 100%) !important;box-shadow:var(--accent-glow) !important}
+.lg-page .btn-dark{background:linear-gradient(180deg,var(--inv-4),var(--inv-1)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 18%,transparent),0 12px 26px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
+.lg-page .btn-line,.lg-page .btn-ghost-d{border-radius:999px !important}
+.lg-page .fld{border-radius:16px !important;background:var(--field-bg) !important;border-color:var(--field-line) !important}
+.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:3px !important;box-shadow:none !important}
+.lg-page [role="tablist"] button,.lg-page [role="group"] button{border-radius:999px !important}
+.lg-page header{background:transparent !important;border-bottom:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding-top:12px}
+.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 10px 0 22px !important}
+.lg-page .c1,.lg-page .c2,.lg-page .c3{background:linear-gradient(180deg,color-mix(in srgb,var(--night-glass-1) 62%,transparent),color-mix(in srgb,var(--night-glass-2) 50%,transparent)) !important;border-color:color-mix(in srgb,var(--white) 20%,transparent) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-radius:999px !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 22%,transparent),0 14px 30px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
+.lg-page .c1 > span,.lg-page .c2 > span,.lg-page .c3 > span{border-radius:999px !important}
+.lg-page .stats{background:transparent !important;border:none !important;box-shadow:none !important;overflow:visible !important;gap:12px !important}
+.lg-page .stats li{background:var(--gbg) !important;border:1px solid var(--gbd);box-shadow:var(--gsh);border-radius:30px;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page .mcta{left:12px !important;right:12px !important;bottom:12px !important;border-radius:30px;border:1px solid var(--gbd) !important;background:var(--bar-bg) !important;box-shadow:var(--gsh)}
+.lg-page .mmenu{top:84px !important;background:var(--scrim) !important}
+.lg-page .mmenu nav{margin:0 12px;border-radius:30px;background:var(--gbg) !important;border:1px solid var(--gbd) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page .pop{background:var(--gbg) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border-color:var(--gbd) !important;border-radius:22px !important}
+.lg-page .opt{border-radius:20px !important}
+@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 6px 0 14px !important}}
+.lg-page header{margin-bottom:-84px}
+.lg-page [style*="padding: 104px 32px 152px"]{padding-top:150px !important}
+@media (max-width:767px){.lg-page [style*="padding: 104px 32px 152px"]{padding-top:104px !important}}
+details summary{list-style:none;cursor:pointer}
+details summary::-webkit-details-marker{display:none}
+details .chev{transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .2s}
+details[open] .chev{transform:rotate(180deg);background:var(--accent) !important}
+@media (max-width:767px){header [style*="background: var(--info-1)"]{display:none !important}}
+@media (max-width:767px){header .btn-accent{display:none !important}}
+header .theme-btn,header .menu-btn{width:40px !important;height:40px !important;border-radius:999px !important;background:transparent !important;border-color:transparent !important;color:var(--ink)}header .theme-btn:hover,header .menu-btn:hover{background:var(--fill-1) !important}
+/* polish:begin — этап 1 */
+html,body{overflow-x:clip}
+.btn-accent,.btn-dark,.btn-ghost-d,.btn-line,.nav a,[role="tab"],button.ans[style^="height"]{white-space:nowrap}
+@media (max-width:359px){[role="tab"]{gap:6px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p,li,dd{text-wrap:pretty}
+.stats .big{font-variant-numeric:tabular-nums}
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed}
+.lg-page .btn-accent:disabled,.btn-accent:disabled{background:var(--night-5) !important;color:var(--night-ink-3) !important;box-shadow:none !important}
+.chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
+label:has(> .chk-in:focus-visible){outline:2px solid var(--sky);outline-offset:4px;border-radius:8px}
+a.btn.full-m{white-space:nowrap}
+@media (max-width:1023px){.nav{display:none !important}.menu-btn{display:inline-flex !important}}
+/* polish:end */
+/* main:begin — этап 3, новая главная */
+[hidden]{display:none !important}
+.lg-page .hero{min-height:min(calc(100svh - 64px),900px);display:flex;align-items:center}
+.hero-grid{width:100%}
+.hero{padding:64px 0 88px}
+.hero-grid{max-width:1264px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px;align-items:center}
+.hero-text{grid-column:1 / span 5;display:flex;flex-direction:column;gap:24px;min-width:0}
+.hero-fig{grid-column:6 / span 7;display:flex;flex-direction:column;gap:16px;align-items:flex-start;min-width:0}
+.sheet{width:100%;background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -30px color-mix(in srgb,var(--shade) 70%,transparent)}
+.sheet img{display:block;width:100%;height:auto}
+@media (max-width:1023px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-text,.hero-fig{grid-column:1 / -1}}
+@media (max-width:767px){.lg-page .hero{padding:40px 0 64px !important}.hero-grid{padding:0 20px;gap:28px}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.tile{grid-column:span 2;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.t-big{grid-column:span 4;grid-row:span 2}
+.t-note{background:var(--warn-1);border-color:transparent}
+.tile-head{display:flex;flex-direction:column;gap:8px}
+.tile h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-0.01em}
+.tile-head p{margin:0;font-size:15px;line-height:1.55;color:var(--ink-3)}
+.tile .crop,.pair img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.t-big .pair figure:first-child img{max-width:66%}
+.pair figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.tag{font-size:13px;font-weight:700;color:var(--ink-3)}
+.quote{margin:auto 0 0;font-size:15px;font-weight:600;color:var(--ink-2)}
+.figure-type{margin:auto 0 0;white-space:nowrap;font-size:clamp(24px,2.3vw,32px);font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+@media (max-width:1023px){.tile,.t-big{grid-column:span 3}.t-big{grid-row:auto}}
+@media (max-width:767px){.bento{grid-template-columns:minmax(0,1fr)}.tile,.t-big{grid-column:auto}.pair{grid-template-columns:minmax(0,1fr)}}
+.how-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+@media (max-width:1023px){.how-grid{grid-template-columns:minmax(0,1fr)}}
+.lg-page .how-grid [role="tablist"]{background:transparent !important;border-radius:0 !important;padding:0 !important}
+.lg-page .how-grid .step-tab{border-radius:16px !important}
+.step-tab{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 20px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px/1.5 var(--font-ui);cursor:pointer;white-space:normal}
+.step-tab b{font-size:16px;font-weight:800}
+.step-tab span{color:var(--ink-3)}
+.step-tab[aria-selected="true"]{background:var(--surface);border-color:var(--line-ink)}
+.how-fig img,.shot{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.cap-d{display:none !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cap-l{display:none !important}:root:not([data-theme=light]) .cap-d{display:block !important}}
+:root[data-theme=dark] .cap-l{display:none !important}:root[data-theme=dark] .cap-d{display:block !important}
+.close-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+@media (max-width:1023px){.close-grid{grid-template-columns:minmax(0,1fr)}}
+.mast{font-size:clamp(56px,11vw,168px);font-weight:800;letter-spacing:-0.05em;line-height:.9;overflow-wrap:break-word;min-width:0}
+.spec{margin:8px 0 0;display:grid;gap:12px}
+.spec div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:15px}
+.spec dt{color:var(--ink-3)}
+.spec dd{margin:0;font-weight:600}
+.lg-page header.slab{background:var(--night) !important;border-bottom:0 !important;box-shadow:none !important;margin-bottom:0 !important;padding:0 !important}
+.lg-page header.slab > div[style]{max-width:1264px !important;border-radius:0;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 32px !important;margin:0 auto !important}
+header.slab .theme-btn{color:var(--white) !important}
+header.slab .theme-btn:hover,header.slab .menu-btn:hover{background:color-mix(in srgb,var(--white) 10%,transparent) !important}
+/* main:end */
+</style>
+
+<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:6px 10px;border-radius:999px;opacity:.85;pointer-events:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="background: var(--page); overflow-x: clip">
+<div class="lg-page {{motionCls}}" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh; {{leaveStyle}}">
+<a ref="{{setGo}}" href="upload.html" tabindex="-1" aria-hidden="true" style="display: none">Перейти к оформлению</a>
+
+<header class="slab" style="position: sticky; top: 0; z-index: 20; background: var(--night)">
+<div style="max-width: 1264px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 18px; letter-spacing: -0.01em; color: var(--white)">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--night-3)"></rect><path d="M10.5 7.5h7l5 5v11a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M17.5 7.5v5h5" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M12.5 15.5h5.5M12.5 18.5h3.5" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--night-ink-4)"></path><circle cx="22.5" cy="22.5" r="5.5" stroke-width="1.5" style="fill: var(--accent); stroke: var(--night)"></circle><path d="M20.2 22.6l1.6 1.6 3-3.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"></path></svg>
+<span>Оформление</span>
+</a>
+<nav class="nav" aria-label="Основное меню" style="display: flex; gap: 28px; font-size: 15px; font-weight: 600">
+<a href="#how" style="text-decoration: none; color: var(--night-ink-2)">Как работает</a>
+<a href="#fix" style="text-decoration: none; color: var(--night-ink-2)">Что исправляем</a>
+<a href="#price" style="text-decoration: none; color: var(--night-ink-2)">Стоимость</a>
+<a href="#faq" style="text-decoration: none; color: var(--night-ink-2)">Вопросы</a>
+</nav>
+<div style="display: flex; gap: 8px; align-items: center"><button type="button" class="theme-btn" onclick="{{toggleTheme}}" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button>
+<a href="upload.html" onClick="{{go}}" class="btn btn-accent tone-light" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 12px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap"><span>Оформить<span class="hide-m"> работу</span></span><svg class="arr hide-m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<button type="button" class="menu-btn" aria-label="{{menuLabel}}" aria-expanded="{{menuStr}}" aria-controls="mmenu" onClick="{{toggleMenu}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid color-mix(in srgb,var(--white) 18%,transparent); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="stroke: var(--white)"><path d="{{menuIcon}}"></path></svg></button>
+</div>
+</div>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div id="mmenu" class="mmenu" onKeyDown="{{menuKey}}" style="position: fixed; top: 64px; left: 0; right: 0; bottom: 0; z-index: 40; background: color-mix(in srgb,var(--night) 45%,transparent)">
+<nav aria-label="Мобильное меню" style="background: var(--surface); border-bottom: 1px solid var(--line); padding: 4px 20px 20px; display: flex; flex-direction: column; box-shadow: 0 20px 40px -20px color-mix(in srgb,var(--shade-ink) 40%,transparent)">
+<a href="#how" class="mlink" onClick="{{closeMenu}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; border-bottom: 1px solid var(--line-soft); font-size: 18px; font-weight: 700; text-decoration: none; color: var(--ink)">Как работает<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#fix" class="mlink" onClick="{{closeMenu}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; border-bottom: 1px solid var(--line-soft); font-size: 18px; font-weight: 700; text-decoration: none; color: var(--ink)">Что исправляем<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#price" class="mlink" onClick="{{closeMenu}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; border-bottom: 1px solid var(--line-soft); font-size: 18px; font-weight: 700; text-decoration: none; color: var(--ink)">Стоимость<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M9 6l6 6-6 6"></path></svg></a><a href="#faq" class="mlink" onClick="{{closeMenu}}" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px; border-bottom: 1px solid var(--line-soft); font-size: 18px; font-weight: 700; text-decoration: none; color: var(--ink)">Вопросы<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="upload.html" onClick="{{goMenu}}" class="btn btn-accent tone-light" style="margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 16px; text-decoration: none">Оформить работу</a>
+</nav>
+</div>
+</sc-if>
+
+<section id="top" class="hero" style="background: var(--night); color: var(--white); padding: 72px 0 96px">
+<div class="hero-grid">
+<div class="hero-text">
+<h1 style="margin: 0; font-size: clamp(38px, 4.4vw, 60px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800">Оформите работу по требованиям вашей кафедры</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: var(--night-ink-2); max-width: 30ch">Загрузите DOCX и посмотрите исправленный документ до оплаты.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="upload.html" onClick="{{go}}" class="btn btn-accent tone-light full-m" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 17px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"></path><path d="M7.5 8.5L12 4l4.5 4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>Загрузить работу</a>
+<a href="#fix" class="btn btn-ghost-d full-m" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; border: 1px solid color-mix(in srgb,var(--white) 22%,transparent); color: var(--white); font-weight: 600; font-size: 17px; text-decoration: none">Что исправляем</a>
+</div>
+<p style="margin: 0; font-size: 15px; color: var(--night-ink-3)">Предпросмотр бесплатно, 250 ₽ за готовый файл</p>
+</div>
+<figure id="compare" class="hero-fig" style="margin: 0">
+<div role="tablist" aria-label="Версия документа" class="seg" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: color-mix(in srgb,var(--white) 8%,transparent)">
+<button type="button" role="tab" aria-selected="{{tabBeforeSel}}" onClick="{{showBefore}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; font: 700 15px var(--font-ui); cursor: pointer; {{heroBeforeStyle}}">До</button>
+<button type="button" role="tab" aria-selected="{{tabAfterSel}}" onClick="{{showAfter}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 10px; font: 700 15px var(--font-ui); cursor: pointer; {{heroAfterStyle}}">После</button>
+</div>
+<div class="sheet tone-light">
+<img src="assets/demo/hero-before.webp" width="1000" height="820" alt="Страница курсовой до оформления: Arial 12, одинарный интервал, синий заголовок «1. введение»" style="{{heroBeforeImg}}">
+<img src="assets/demo/hero-after.webp" width="1000" height="820" alt="Та же страница после оформления: Times New Roman 14, интервал 1,5, отступ 1,25 см, заголовок «1. ВВЕДЕНИЕ» по центру" style="{{heroAfterImg}}">
+</div>
+<figcaption style="font-size: 15px; line-height: 1.5; color: var(--night-ink-2)">{{heroCaption}}</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="fix" style="max-width: 1264px; margin: 0 auto; padding: 120px 32px 0">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px; margin-bottom: 40px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800">Оформление, а не содержание</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-3)">Текст работы остаётся вашим. Ниже фрагменты одной курсовой до и после обработки.</p>
+</div>
+<div class="bento">
+<article class="tile t-big">
+<div class="tile-head"><h3>Структура и оглавление</h3><p>Оглавление по заголовкам документа, разрывы перед разделами.</p></div>
+<div class="pair">
+<figure><span class="tag">До</span><img class="tone-light" src="assets/demo/toc-before.webp" width="560" height="285" alt="Оглавление, набранное вручную, с неровными точками"></figure>
+<figure><span class="tag">После</span><img class="tone-light" src="assets/demo/toc-after.webp" width="860" height="200" alt="Оглавление, собранное по заголовкам, с точками до номера страницы"></figure>
+</div>
+<p class="quote">«Заголовки оформлены по-разному, оглавление съехало»</p>
+</article>
+<article class="tile">
+<div class="tile-head"><h3>Основной текст</h3><p>Шрифт, размер, межстрочный интервал, отступ абзаца, выравнивание.</p></div>
+<img class="crop tone-light" src="assets/demo/head-after.webp" width="840" height="270" alt="Абзацы после оформления: Times New Roman 14, интервал 1,5, отступ 1,25 см, по ширине">
+<p class="quote">«Работу вернули из-за полей, шрифта и интервалов»</p>
+</article>
+<article class="tile">
+<div class="tile-head"><h3>Таблицы и подписи</h3><p>Шрифт в таблицах, положение и формат подписей.</p></div>
+<img class="crop tone-light" src="assets/demo/table-after.webp" width="860" height="215" alt="Таблица с подписью «Таблица 1 – сравнение требований»">
+</article>
+<article class="tile">
+<div class="tile-head"><h3>Параметры страницы</h3><p>Поля, ориентация, положение номера страницы.</p></div>
+<p class="figure-type">30 / 15 / 20 / 20 мм</p>
+</article>
+<article class="tile">
+<div class="tile-head"><h3>Заголовки и нумерация</h3><p>Единый стиль для каждого уровня, регистр и выравнивание. Страницы, разделы и подписи к рисункам и таблицам.</p></div>
+<img class="crop tone-light" src="assets/demo/head-before.webp" width="870" height="180" alt="Заголовок до оформления: «1. введение» синим цветом стиля Word">
+</article>
+<article class="tile t-note">
+<div class="tile-head"><h3>Формулы</h3><p>Сохраняем без изменений, автоматическое исправление их оформления пока недоступно. Сложные библиографические описания и перекрёстные ссылки отмечаем в отчёте как требующие проверки.</p></div>
+</article>
+</div>
+</section>
+
+<section id="how" style="max-width: 1264px; margin: 0 auto; padding: 112px 32px 0">
+<div class="how-grid">
+<div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800">Как это работает</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-3)">Без обязательной регистрации и пароля. Доступ к заказу восстанавливается по ссылке на email.</p>
+<div role="tablist" aria-label="Шаг" class="seg" style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+<button type="button" role="tab" aria-selected="{{howReqSel}}" onClick="{{showReq}}" class="step-tab"><b>1. Файл и требования</b><span>Один документ DOCX до 20 МБ. Шаблон кафедры или свои параметры из методички.</span></button>
+<button type="button" role="tab" aria-selected="{{howCheckSel}}" onClick="{{showCheck}}" class="step-tab"><b>2. Проверка структуры</b><span>Мы распознаём разделы работы. Спорное место подтверждаете вы, остальное решено автоматически.</span></button>
+<button type="button" role="tab" aria-selected="{{howResultSel}}" onClick="{{showResult}}" class="step-tab"><b>3. Результат и оплата</b><span>Предпросмотр и отчёт: что исправлено и что стоит проверить вручную. Оплата после просмотра.</span></button>
+</div>
+</div>
+<figure class="how-fig" style="margin: 0">
+<sc-if value="{{howReq}}" hint-placeholder-val="{{ false }}"><img class="cap-l" src="assets/demo/app-upload-light.webp" width="1200" height="785" alt="Экран «Требования к оформлению»: поля, шрифт, интервал"><img class="cap-d" src="assets/demo/app-upload-dark.webp" width="1200" height="785" alt="Экран «Требования к оформлению» в тёмной теме"></sc-if>
+<sc-if value="{{howCheck}}" hint-placeholder-val="{{ true }}"><img class="cap-l" src="assets/demo/app-check-light.webp" width="1200" height="680" alt="Экран проверки структуры: вопрос «Это введение?» и структура после оформления"><img class="cap-d" src="assets/demo/app-check-dark.webp" width="1200" height="680" alt="Экран проверки структуры в тёмной теме"></sc-if>
+<sc-if value="{{howResult}}" hint-placeholder-val="{{ false }}"><img class="cap-l" src="assets/demo/app-result-light.webp" width="1200" height="1070" alt="Экран результата: предпросмотр страниц, отчёт и оплата"><img class="cap-d" src="assets/demo/app-result-dark.webp" width="1200" height="1070" alt="Экран результата в тёмной теме"></sc-if>
+</figure>
+</div>
+</section>
+
+<section id="templates" style="max-width: 1264px; margin: 0 auto; padding: 120px 32px 0">
+<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(24px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: var(--info-1); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--info-ink)"><path d="M3 9.5L12 4l9 5.5"></path><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"></path><path d="M3 20.5h18"></path></svg></span>
+<h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 800">Найдите требования своей кафедры</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-3)">В каталоге только профили, сверенные с методичкой. Нет вашей кафедры — перенесите параметры из методички в свои настройки.</p>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<label for="tpl-search" style="font-size: 14px; font-weight: 700">Вуз, кафедра или вид работы</label>
+<div style="position: relative">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="position: absolute; left: 16px; top: 16px; stroke: var(--ink-3)"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+<input id="tpl-search" type="search" placeholder="Например, экономическая кафедра, курсовая" style="width: 100%; height: 52px; padding: 0 16px 0 46px; border: 1px solid var(--field-line); border-radius: 14px; font: 500 16px var(--font-ui); color: var(--ink); background: var(--page)">
+</div>
+<div class="card" style="border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink)"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path><path d="M22 9v6"></path></svg></span>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 200px">
+<span style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px">[Вуз], [Кафедра]<span style="display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--ok-2); color: var(--ok-ink); font-size: 11px; font-weight: 800"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>проверен</span></span>
+<span style="font-size: 14px; color: var(--ink-3)">[Вид работы], версия 1 от [дата проверки]</span>
+<a href="#templates" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600">Основание: методичка, стр. [N]<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+<a href="upload.html" onClick="{{go}}" class="btn" style="display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px; border-radius: 12px; background: var(--inv-1); color: var(--white); font-weight: 700; font-size: 14px; text-decoration: none">Выбрать<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+<a href="upload.html" onClick="{{go}}" class="btn" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; background: var(--page); border: 1px dashed var(--line-3); border-radius: 16px; text-decoration: none">
+<span style="display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink)"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg><span>Не нашли кафедру? <b>Использовать свои настройки</b></span></span>
+<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink)"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+</section>
+
+<section id="price" style="max-width: 1264px; margin: 0 auto; padding: 120px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800">Платите за документ, а не за подписку</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-3)">Цену видно до оплаты. Если обработка не удалась по технической причине, повтор того же заказа бесплатен.</p>
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); align-self: flex-start">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ok-ink)"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v4h-4"></path></svg>
+<span style="font-size: 15px; font-weight: 600">Повтор при технической ошибке — бесплатно</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); align-self: flex-start">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ok-ink)"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+<span style="font-size: 15px; font-weight: 600">Не подошёл предпросмотр — ничего не платите</span>
+</div>
+<dl class="spec"><div><dt>Формат</dt><dd>DOCX до 20 МБ</dd></div><div><dt>Регистрация</dt><dd>Не нужна, доступ к заказу по ссылке на email</dd></div><div><dt>Хранение</dt><dd>Файлы удаляются через 24 часа</dd></div></dl>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; max-width: 520px; position: relative; color: var(--white); filter: drop-shadow(0 30px 34px color-mix(in srgb,var(--shade-ink) 16%,transparent))">
+<div class="ticket-pad" style="padding: 34px 34px 26px; display: flex; flex-direction: column; gap: 18px; background: var(--inv-1); border-radius: 28px 28px 0 0; transition: transform .25s cubic-bezier(.22,1,.36,1); {{stubStyle}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800"><span class="tone-light" style="width: 36px; height: 36px; border-radius: 11px; background: var(--accent); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5M9 14.5l2 2 4-4.5"></path></svg></span>Разовая обработка</span>
+<span style="font-size: 12px; font-weight: 700; color: var(--night-ink-3); padding: 4px 10px; border: 1px solid color-mix(in srgb,var(--white) 14%,transparent); border-radius: 999px">цена для макета</span>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 68px; font-weight: 800; letter-spacing: -0.04em; line-height: 1">250 ₽</span><span style="font-size: 16px; color: var(--night-ink-2)">за документ</span></div>
+</div>
+<div class="{{tearCls}}" style="background: var(--inv-1); border-radius: 0 0 28px 28px; transform-origin: 0 0">
+<div aria-hidden="true" style="position: relative; height: 24px">
+<span style="position: absolute; left: -12px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--page)"></span>
+<span style="position: absolute; right: -12px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--page)"></span>
+<span style="position: absolute; left: 24px; right: 24px; top: 11px; border-top: 2px dashed color-mix(in srgb,var(--white) 14%,transparent)"></span>
+</div>
+<div class="ticket-pad" style="padding: 22px 34px 34px; display: flex; flex-direction: column; gap: 22px">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.45">
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--accent)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path></svg>Один файл DOCX и одна подтверждённая версия параметров</li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--accent)"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>Предпросмотр и отчёт до оплаты</li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--accent)"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Скачивание в течение 24 часов, повторно — бесплатно</li>
+<li style="display: flex; gap: 12px; align-items: flex-start; color: var(--night-ink-2)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--night-ink-3)"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Изменённый файл или другой профиль — новый расчёт</li>
+</ul>
+<a href="upload.html" onClick="{{goTear}}" class="btn btn-accent tone-light" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 17px; text-decoration: none">Оформить работу<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="max-width: 1264px; margin: 0 auto; padding: 120px 32px 120px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div class="sticky-d" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800">Частые вопросы</h2>
+<a href="#top" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 15px; font-weight: 700; text-decoration: none"><span style="width: 40px; height: 40px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink)"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"></path></svg></span>Написать в поддержку</a>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<details open="" style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Какие файлы поддерживаются?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Один документ DOCX до 20 МБ. DOC, DOCM, PDF, повреждённые и защищённые паролем файлы не принимаем — подскажем, как пересохранить.</p>
+</details>
+<details style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Что делать, если шаблона моей кафедры нет?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Выберите «Свои настройки» и перенесите параметры из методички: поля, шрифт, интервал, отступ, выравнивание и номер страницы.</p>
+</details>
+<details style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Сохраняются ли формулы?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Да, формулы сохраняются. Их оформление автоматически пока не исправляется.</p>
+</details>
+<details style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Гарантируется ли принятие работы?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Нет. Мы применяем выбранные параметры и показываем, что требует проверки человеком. Решение о допуске принимает кафедра.</p>
+</details>
+<details style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Когда удаляются файлы?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Через 24 часа после загрузки или сразу по кнопке «Удалить файлы». Срок виден на странице заказа.</p>
+</details>
+<details style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Как вернуть оплату при ошибке?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Сначала доступен бесплатный повтор. Если он не помог, напишите в поддержку — условия описаны на странице возврата.</p>
+</details>
+<details style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0 22px">
+<summary style="min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 17px">Как восстановить доступ к заказу?<span class="chev" aria-hidden="true" style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"><path d="M6 9l6 6 6-6"></path></svg></span></summary>
+<p style="margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: var(--ink-3)">Укажите email, который вводили при оплате, — пришлём одноразовую ссылку. Пароль не нужен.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="cta-h" style="max-width: 1264px; margin: 0 auto; padding: 0 32px 120px">
+<div class="close-grid">
+<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
+<h2 id="cta-h" style="margin: 0; font-size: clamp(32px, 4vw, 56px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 800">Приведите оформление работы в порядок</h2>
+<p style="margin: 0; max-width: 34ch; font-size: 18px; line-height: 1.55; color: var(--ink-3)">Загрузите DOCX — предпросмотр и отчёт увидите до оплаты.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="upload.html" onClick="{{go}}" class="btn btn-accent tone-light full-m" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 17px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"></path><path d="M7.5 8.5L12 4l4.5 4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>Загрузить работу</a>
+<a href="#compare" class="btn btn-line full-m" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; border: 1px solid var(--line-3); color: var(--ink); font-weight: 700; font-size: 17px; text-decoration: none">Посмотреть пример</a>
+</div>
+</div>
+<figure style="margin: 0; min-width: 0">
+<img class="cap-l shot" src="assets/demo/app-result-light.webp" width="1200" height="1070" alt="Экран результата: предпросмотр оформленной работы, отчёт об изменениях и оплата">
+<img class="cap-d shot" src="assets/demo/app-result-dark.webp" width="1200" height="1070" alt="Экран результата в тёмной теме">
+</figure>
+</div>
+</section>
+
+<footer style="background: var(--inv-1); color: var(--night-ink-2)">
+<div style="max-width: 1264px; margin: 0 auto; padding: 64px 32px 48px; display: flex; flex-direction: column; gap: 40px">
+<p aria-hidden="true" class="mast" style="margin: 0; color: var(--white)">Оформление</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; border-top: 1px solid color-mix(in srgb,var(--white) 12%,transparent); padding-top: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 260px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night-ink-3)"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 6.5L12 13l8.5-6.5"></path></svg>[email поддержки]</span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night-ink-3)"><path d="M4 21V8l8-5 8 5v13"></path><path d="M9 21v-6h6v6"></path></svg>[Реквизиты исполнителя]</span>
+</div>
+<nav aria-label="Документы" style="display: flex; flex-direction: column; gap: 12px; flex: 1 1 200px; font-size: 14px">
+<a href="#top" style="color: var(--night-ink-2)">Публичная оферта</a>
+<a href="#top" style="color: var(--night-ink-2)">Политика обработки данных</a>
+<a href="#top" style="color: var(--night-ink-2)">Условия возврата</a>
+</nav>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 700; color: var(--white)">Анимация</span>
+<button type="button" role="switch" aria-checked="{{reducedStr}}" onClick="{{toggleReduce}}" style="display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--night-ink-2); font: 500 14px var(--font-ui); cursor: pointer; align-self: flex-start">
+<span style="width: 44px; height: 26px; border-radius: 999px; padding: 3px; display: flex; {{switchTrack}}"><span style="width: 20px; height: 20px; border-radius: 50%; background: var(--surface); transition: transform .18s cubic-bezier(.22,1,.36,1); {{switchKnob}}"></span></span>
+Уменьшить анимацию</button>
+</div>
+</div>
+</div>
+</footer>
+<div class="mcta {{mctaCls}}" aria-hidden="{{mctaHidden}}" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: color-mix(in srgb,var(--page) 94%,transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line); flex-direction: column; gap: 6px; align-items: stretch">
+<a href="upload.html" onClick="{{go}}" class="btn btn-accent tone-light" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 16px; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"></path><path d="M7.5 8.5L12 4l4.5 4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>Загрузить работу</a>
+<span style="text-align: center; font-size: 12px; color: var(--ink-3)">Предпросмотр бесплатно, 250 ₽ за готовый файл</span>
+</div>
+</div>
+</div>
+</template>
+<div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { paused: false, reduced: false, tab: 'after', howTab: 'check', leaving: false, tearing: false, mplay: false, menuOpen: false, scrolled: false };
+    this.goEl = null;
+  }
+  componentDidMount() {
+    this.onScroll = () => {
+      const v = (window.scrollY || 0) > 520;
+      if (v !== this.state.scrolled) this.setState({ scrolled: v });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    clearTimeout(this.goT0);
+    clearTimeout(this.goT1);
+    clearTimeout(this.goT2);
+  }
+  leave(e, tear) {
+    const sysReduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.state.reduced || sysReduce || !this.goEl || this.state.leaving || this.state.tearing) return;
+    e.preventDefault();
+    const fadeAt = tear ? 560 : 0;
+    if (tear) this.setState({ tearing: true });
+    this.goT0 = setTimeout(() => this.setState({ leaving: true }), fadeAt);
+    this.goT1 = setTimeout(() => { if (this.goEl) this.goEl.click(); }, fadeAt + 300);
+    this.goT2 = setTimeout(() => this.setState({ leaving: false, tearing: false }), fadeAt + 900);
+  }
+  renderVals() {
+    const s = this.state;
+    const isM = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+    const stopped = isM ? !s.mplay : s.paused;
+    const flip = {
+      setGo: (el) => { this.goEl = el; },
+      leaveStyle: s.leaving ? 'opacity: 0; transition: opacity .28s ease' : '',
+      tearCls: s.tearing ? 'tear' : '',
+      stubStyle: s.tearing ? 'transform: translateY(-3px)' : '',
+      go: (e) => this.leave(e, false),
+      goTear: (e) => this.leave(e, true)
+    };
+    const on = 'background: var(--surface); color: var(--ink); box-shadow: 0 3px 8px color-mix(in srgb,var(--shade) 12%,transparent), 0 1px 1px color-mix(in srgb,var(--shade) 4%,transparent)';
+    const off = 'background: transparent; color: var(--ink-3)';
+    return {
+      ...flip,
+      paused: stopped,
+      playing: !stopped,
+      pausedStr: stopped ? 'true' : 'false',
+      pauseLabel: isM ? (s.mplay ? 'Пауза' : 'Запустить демо') : (s.paused ? 'Продолжить' : 'Пауза'),
+      togglePause: () => (isM ? this.setState({ mplay: !s.mplay }) : this.setState({ paused: !s.paused })),
+      mctaCls: s.scrolled && !s.menuOpen ? '' : 'mcta-off',
+      mctaHidden: s.scrolled && !s.menuOpen ? 'false' : 'true',
+      menuOpen: s.menuOpen,
+      menuStr: s.menuOpen ? 'true' : 'false',
+      menuLabel: s.menuOpen ? 'Закрыть меню' : 'Открыть меню',
+      menuIcon: s.menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h10',
+      toggleMenu: () => this.setState({ menuOpen: !s.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuKey: (e) => { if (e.key === 'Escape') this.setState({ menuOpen: false }); },
+      goMenu: (e) => { this.setState({ menuOpen: false }); this.leave(e, false); },
+      reducedStr: s.reduced ? 'true' : 'false',
+      toggleReduce: () => this.setState({ reduced: !s.reduced }),
+      switchTrack: s.reduced ? 'background: var(--accent)' : 'background: var(--night-6)',
+      switchKnob: s.reduced ? 'transform: translateX(18px)' : 'transform: none',
+      motionCls: (s.paused ? 'paused ' : '') + (s.mplay ? '' : 'mplay-off ') + (s.reduced ? 'reduced' : ''),
+      showBefore: () => this.setState({ tab: 'before' }),
+      showAfter: () => this.setState({ tab: 'after' }),
+      tabBeforeSel: s.tab === 'before' ? 'true' : 'false',
+      tabAfterSel: s.tab === 'after' ? 'true' : 'false',
+      tabBeforeStyle: s.tab === 'before' ? on : off,
+      tabAfterStyle: s.tab === 'after' ? on : off,
+      beforeCls: s.tab === 'after' ? 'hide-m' : '',
+      afterCls: s.tab === 'before' ? 'hide-m' : '',
+      heroBeforeStyle: s.tab === 'before' ? 'background: var(--white); color: var(--night)' : 'background: transparent; color: var(--night-ink-2)',
+      heroAfterStyle: s.tab === 'after' ? 'background: var(--white); color: var(--night)' : 'background: transparent; color: var(--night-ink-2)',
+      heroBeforeImg: s.tab === 'before' ? 'display: block' : 'display: none',
+      heroAfterImg: s.tab === 'after' ? 'display: block' : 'display: none',
+      heroCaption: s.tab === 'before'
+        ? 'Исходный файл, стр. 3: Arial 12, одинарный интервал, заголовок стилем Word.'
+        : 'После обработки: Times New Roman 14, интервал 1,5, отступ 1,25 см, заголовок по центру прописными.',
+      howReq: s.howTab === 'req', howCheck: s.howTab === 'check', howResult: s.howTab === 'result',
+      howReqSel: s.howTab === 'req' ? 'true' : 'false',
+      howCheckSel: s.howTab === 'check' ? 'true' : 'false',
+      howResultSel: s.howTab === 'result' ? 'true' : 'false',
+      showReq: () => this.setState({ howTab: 'req' }),
+      showCheck: () => this.setState({ howTab: 'check' }),
+      showResult: () => this.setState({ howTab: 'result' })
+    };
+  }
+}
+
+function __toggleTheme() {
+  var r = document.documentElement, cur = r.getAttribute('data-theme');
+  if (!cur) cur = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+}
+(function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+(function () {
+  var rv = Component.prototype.renderVals;
+  Component.prototype.renderVals = function () { var v = (rv ? rv.call(this) : null) || {}; v.toggleTheme = __toggleTheme; return v; };
+})();
+
+window.dcMount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
