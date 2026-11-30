@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Загрузка файла: демо</title>
+<meta name="description" content="Загрузите курсовую или ВКР в формате DOCX до 20 МБ: предпросмотр и отчёт до оплаты.">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+
+<meta name="color-scheme" content="light dark">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · checked: 2026-11-30 · genre: modern-minimal (inferred)
+ * floor: 3 open (19 Russian grammatical dash, 62 unchecked-state tick, 73 result report list) · fixed: 2a, 26a, 34, 40, 48, 49a, 54, 58, 63, 67, 7a, 26b, F6, F23, F26 · structural: printed (8, 9, 39b, 42, 44c, 59, 73, 80)
+ * built: the project · redesign: full (app screens) · shape: app screen · nav: slab · v2.0.0 */
+/* Hallmark · dismissed 19 · the flagged dash is the Russian grammatical тире between subject and predicate, which Russian punctuation requires */
+/* Hallmark · dismissed 62 · the tick inside .chk-box is hidden until its checkbox is :checked, a pure-CSS state (.chk-in:checked + .chk-box svg), not a script reveal */
+
+/* theme:begin */
+/* Тема «Оформление» — единственное место, где заданы цвета.
+   Светлые значения совпадают с макетами P0; тёмная палитра спроектирована отдельно.
+   Константы (night, accent, …) одинаковы в обеих темах; .tone-light возвращает светлые
+   значения внутри «бумаги» документа и на акцентных плашках. Вставляется в макеты tools/retheme.py. */
+:root{
+  --white:#FFFFFF;--shade:#05080C;--shade-ink:#151A23;--gray:#767680;--slate:#7F8A99;
+  --night:#121A24;--night-0:#0F161F;--night-1:#131C27;--night-2:#142033;--night-3:#1E2834;--night-4:#233042;--night-5:#2A3646;--night-6:#3A4554;
+  --night-glass-1:#2C384A;--night-glass-2:#161E2A;
+  --night-ink-2:#C9D1DC;--night-ink-3:#9AA5B4;--night-ink-4:#8B97A8;
+  --accent:#C5F66A;--accent-hi:#DCFF96;--accent-lo:#B2E852;--accent-hover:#B4EA52;--accent-mid:#A9DB4C;--accent-deep:#9BD43A;--accent-pale:#E9FBC9;
+  --accent-ink:#121A24;--accent-shadow:#699B14;
+  --font-ui:Manrope,system-ui,sans-serif;--font-doc:'Times New Roman',Times,serif;--font-doc-alt:Arial,sans-serif;
+  --sky:#A9C9FF;--blue:#4A7BD0;--amber:#E8A33B;--coral:#E85040;--coral-2:#FF9C8C;--coral-3:#FF7864;--coral-ink:#FFD3CC;
+}
+:root{
+  /* светлые значения — константы; :root и .tone-light ссылаются на них */
+  --l-page:#F7F8FA;--l-surface:#FFFFFF;--l-sheet:#FFFFFF;--l-fill-1:#F2F4F7;--l-fill-2:#EEF0F3;--l-fill-3:#E9ECF1;--l-fill-4:#DCE1E8;--l-fill-5:#C4CBD5;--l-line:#DCE1E8;--l-line-soft:#EEF0F3;--l-line-3:#B8C1CD;--l-line-hover:#C9D3E0;--l-line-ink:#151A23;--l-line-inv:#121A24;--l-ink:#151A23;--l-ink-2:#3D4553;--l-ink-3:#596273;--l-ink-4:#6B7482;--l-ink-faint:#6B7482;--l-field-line:#7C8695;--l-inv-1:#121A24;--l-inv-2:#151A23;--l-inv-3:#1C2633;--l-inv-4:#2C3849;--l-inv-hover:#0A0F16;--l-ok-0:#FAFFF2;--l-ok-1:#F4FDE4;--l-ok-2:#F0FADF;--l-ok-3:#ECF8D6;--l-ok-4:#DDF5B4;--l-ok-line:#E2F3C4;--l-ok-ink:#2E5A12;--l-ok-ink-2:#2F3B1E;--l-ok-ink-3:#1F3A0C;--l-info-1:#EAF1FF;--l-info-2:#E2EBFF;--l-info-ink:#2B4C86;--l-info-ink-2:#1F3A68;--l-info-line:#4A7BD0;--l-info-mid:#7FA4E0;--l-info-soft:#BFD3F5;--l-err-1:#FFF8F7;--l-err-2:#FDECEA;--l-err-3:#FFE7E3;--l-err-4:#FFD9D4;--l-err-line:#F3C1BB;--l-err-line-strong:#B42318;--l-err-ink:#B42318;--l-err-ink-2:#9F1F12;--l-err-ink-3:#7A1A12;--l-warn-1:#FFF1DB;--l-warn-2:#FFE3B8;--l-warn-ink:#8A5300;--l-violet-1:#F1E8FF;
+}
+:root,.tone-light{
+  color-scheme:light;
+  --page:var(--l-page);
+  --surface:var(--l-surface);
+  --sheet:var(--l-sheet);
+  --fill-1:var(--l-fill-1);
+  --fill-2:var(--l-fill-2);
+  --fill-3:var(--l-fill-3);
+  --fill-4:var(--l-fill-4);
+  --fill-5:var(--l-fill-5);
+  --line:var(--l-line);
+  --line-soft:var(--l-line-soft);
+  --line-3:var(--l-line-3);
+  --line-hover:var(--l-line-hover);
+  --line-ink:var(--l-line-ink);
+  --line-inv:var(--l-line-inv);
+  --ink:var(--l-ink);
+  --ink-2:var(--l-ink-2);
+  --ink-3:var(--l-ink-3);
+  --ink-4:var(--l-ink-4);
+  --ink-faint:var(--l-ink-faint);
+  --inv-1:var(--l-inv-1);
+  --inv-2:var(--l-inv-2);
+  --inv-3:var(--l-inv-3);
+  --inv-4:var(--l-inv-4);
+  --inv-hover:var(--l-inv-hover);
+  --ok-0:var(--l-ok-0);
+  --ok-1:var(--l-ok-1);
+  --ok-2:var(--l-ok-2);
+  --ok-3:var(--l-ok-3);
+  --ok-4:var(--l-ok-4);
+  --ok-line:var(--l-ok-line);
+  --ok-ink:var(--l-ok-ink);
+  --ok-ink-2:var(--l-ok-ink-2);
+  --ok-ink-3:var(--l-ok-ink-3);
+  --info-1:var(--l-info-1);
+  --info-2:var(--l-info-2);
+  --info-ink:var(--l-info-ink);
+  --info-ink-2:var(--l-info-ink-2);
+  --info-line:var(--l-info-line);
+  --info-mid:var(--l-info-mid);
+  --info-soft:var(--l-info-soft);
+  --err-1:var(--l-err-1);
+  --err-2:var(--l-err-2);
+  --err-3:var(--l-err-3);
+  --err-4:var(--l-err-4);
+  --err-line:var(--l-err-line);
+  --err-line-strong:var(--l-err-line-strong);
+  --err-ink:var(--l-err-ink);
+  --err-ink-2:var(--l-err-ink-2);
+  --err-ink-3:var(--l-err-ink-3);
+  --warn-1:var(--l-warn-1);
+  --warn-2:var(--l-warn-2);
+  --warn-ink:var(--l-warn-ink);
+  --violet-1:var(--l-violet-1);
+  --seg-bg:color-mix(in srgb,var(--gray) 14%,transparent);
+  --field-bg:color-mix(in srgb,var(--white) 72%,transparent);
+  --field-line:var(--l-field-line);
+  --scrim:color-mix(in srgb,var(--night) 18%,transparent);
+  --ans-hover:color-mix(in srgb,var(--white) 95%,transparent);
+  --glass-bg:linear-gradient(180deg,color-mix(in srgb,var(--white) 82%,transparent),color-mix(in srgb,var(--white) 58%,transparent));
+  --glass-line:color-mix(in srgb,var(--white) 78%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 95%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--white) 35%,transparent),0 12px 32px -14px color-mix(in srgb,var(--shade-ink) 20%,transparent),0 2px 6px -2px color-mix(in srgb,var(--shade-ink) 6%,transparent);
+  --bar-bg:var(--glass-bg);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 80%,transparent),inset 0 -1px 0 color-mix(in srgb,var(--shade) 6%,transparent),0 12px 26px -12px color-mix(in srgb,var(--accent-shadow) 70%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 88%,transparent);
+  --page-bg:var(--fill-1);
+  --sun:none;
+  --moon:block;
+}
+/* Тёмная тема: глубина вместо инверсии. Страница — самый тёмный слой, поверхности и полосы
+   светлее; статусы — приглушённые подложки того же оттенка; стекло почти непрозрачное. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --page:#0A0E14;--surface:#121821;--sheet:#222C3B;
+  --fill-1:#161D27;--fill-2:#19212C;--fill-3:#1C2430;--fill-4:#273142;--fill-5:#3A4558;
+  --line:#252F3E;--line-soft:#1B2330;--line-3:#3A4659;--line-hover:#46546A;--line-ink:#DDE3EA;--line-inv:#C5CDD8;
+  --ink:#E8ECF1;--ink-2:#C3CAD4;--ink-3:#A3ADBB;--ink-4:#95A0AF;--ink-faint:#6E7887;
+  --inv-1:#1B2431;--inv-2:#1B2431;--inv-3:#222C3B;--inv-4:#2D394B;--inv-hover:#34425A;
+  --ok-0:color-mix(in oklab,#9BD43A 5%,#121821);--ok-1:color-mix(in oklab,#9BD43A 7%,#121821);--ok-2:color-mix(in oklab,#9BD43A 9%,#121821);--ok-3:color-mix(in oklab,#9BD43A 11%,#121821);--ok-4:color-mix(in oklab,#9BD43A 17%,#121821);
+  --ok-line:color-mix(in oklab,#9BD43A 26%,#121821);--ok-ink:#B5E07A;--ok-ink-2:#CFE6A6;--ok-ink-3:#D9F2B0;
+  --info-1:color-mix(in oklab,#6E9BE6 10%,#121821);--info-2:color-mix(in oklab,#6E9BE6 14%,#121821);--info-ink:#A9C6F5;--info-ink-2:#C6DAFB;--info-line:#7FA3E3;--info-mid:#5F84BF;--info-soft:#34507D;
+  --err-1:color-mix(in oklab,#FF7A68 7%,#121821);--err-2:color-mix(in oklab,#FF7A68 10%,#121821);--err-3:color-mix(in oklab,#FF7A68 13%,#121821);--err-4:color-mix(in oklab,#FF7A68 17%,#121821);
+  --err-line:color-mix(in oklab,#FF7A68 32%,#121821);--err-line-strong:#FF8A7A;--err-ink:#FF9483;--err-ink-2:#FF9E8F;--err-ink-3:#FFB5A9;
+  --warn-1:color-mix(in oklab,#F2B45A 10%,#121821);--warn-2:color-mix(in oklab,#F2B45A 16%,#121821);--warn-ink:#F2C27A;
+  --violet-1:color-mix(in oklab,#A98BEB 10%,#121821);
+  --seg-bg:color-mix(in srgb,var(--white) 7%,transparent);
+  --field-bg:#0E141C;--field-line:#66748A;
+  --scrim:color-mix(in srgb,var(--shade) 55%,transparent);
+  --ans-hover:#1E2734;
+  --glass-bg:linear-gradient(180deg,#171F2A,#131A23);
+  --glass-line:color-mix(in srgb,var(--white) 8%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 4%,transparent),0 14px 34px -18px color-mix(in srgb,var(--shade) 80%,transparent);
+  --bar-bg:color-mix(in srgb,#121821 92%,transparent);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent),0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 40%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 86%,transparent);
+  --page-bg:var(--page);
+  --sun:block;--moon:none;
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#0A0E14;--surface:#121821;--sheet:#222C3B;
+  --fill-1:#161D27;--fill-2:#19212C;--fill-3:#1C2430;--fill-4:#273142;--fill-5:#3A4558;
+  --line:#252F3E;--line-soft:#1B2330;--line-3:#3A4659;--line-hover:#46546A;--line-ink:#DDE3EA;--line-inv:#C5CDD8;
+  --ink:#E8ECF1;--ink-2:#C3CAD4;--ink-3:#A3ADBB;--ink-4:#95A0AF;--ink-faint:#6E7887;
+  --inv-1:#1B2431;--inv-2:#1B2431;--inv-3:#222C3B;--inv-4:#2D394B;--inv-hover:#34425A;
+  --ok-0:color-mix(in oklab,#9BD43A 5%,#121821);--ok-1:color-mix(in oklab,#9BD43A 7%,#121821);--ok-2:color-mix(in oklab,#9BD43A 9%,#121821);--ok-3:color-mix(in oklab,#9BD43A 11%,#121821);--ok-4:color-mix(in oklab,#9BD43A 17%,#121821);
+  --ok-line:color-mix(in oklab,#9BD43A 26%,#121821);--ok-ink:#B5E07A;--ok-ink-2:#CFE6A6;--ok-ink-3:#D9F2B0;
+  --info-1:color-mix(in oklab,#6E9BE6 10%,#121821);--info-2:color-mix(in oklab,#6E9BE6 14%,#121821);--info-ink:#A9C6F5;--info-ink-2:#C6DAFB;--info-line:#7FA3E3;--info-mid:#5F84BF;--info-soft:#34507D;
+  --err-1:color-mix(in oklab,#FF7A68 7%,#121821);--err-2:color-mix(in oklab,#FF7A68 10%,#121821);--err-3:color-mix(in oklab,#FF7A68 13%,#121821);--err-4:color-mix(in oklab,#FF7A68 17%,#121821);
+  --err-line:color-mix(in oklab,#FF7A68 32%,#121821);--err-line-strong:#FF8A7A;--err-ink:#FF9483;--err-ink-2:#FF9E8F;--err-ink-3:#FFB5A9;
+  --warn-1:color-mix(in oklab,#F2B45A 10%,#121821);--warn-2:color-mix(in oklab,#F2B45A 16%,#121821);--warn-ink:#F2C27A;
+  --violet-1:color-mix(in oklab,#A98BEB 10%,#121821);
+  --seg-bg:color-mix(in srgb,var(--white) 7%,transparent);
+  --field-bg:#0E141C;--field-line:#66748A;
+  --scrim:color-mix(in srgb,var(--shade) 55%,transparent);
+  --ans-hover:#1E2734;
+  --glass-bg:linear-gradient(180deg,#171F2A,#131A23);
+  --glass-line:color-mix(in srgb,var(--white) 8%,transparent);
+  --glass-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 4%,transparent),0 14px 34px -18px color-mix(in srgb,var(--shade) 80%,transparent);
+  --bar-bg:color-mix(in srgb,#121821 92%,transparent);
+  --accent-glow:inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent),0 10px 24px -16px color-mix(in srgb,var(--accent-deep) 40%,transparent);
+  --hdr-glass:color-mix(in srgb,var(--page) 86%,transparent);
+  --page-bg:var(--page);
+  --sun:block;--moon:none;
+}
+/* theme:end */
+html,body{background:var(--page)}
+.theme-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
+.theme-btn:hover{border-color:var(--ink-3)}.theme-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--sky)}
+.ico-sun{display:var(--sun)}.ico-moon{display:var(--moon)}
+.hdr-r{display:flex;gap:12px;align-items:center}
+body{margin:0;background:var(--page)}
+.flipin{animation:riseIn .5s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flipin{animation:none}}
+a{color:var(--ink)}a:hover{color:var(--ink)}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.btn{transition:background-color .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),border-color .15s}
+.btn:active{transform:scale(.98)}
+.btn .arr{transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.btn:hover .arr{transform:translateX(3px)}
+.btn-accent:hover{background:var(--accent-hover) !important}
+.btn-line:hover{border-color:var(--line-ink) !important}
+.panel{animation:panelIn .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+.fld{width:100%;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font:600 16px var(--font-ui);color:var(--ink);background:var(--surface);appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.fld:hover{border-color:var(--line-3)}
+.fld:focus{outline:none;border-color:var(--line-ink);box-shadow:0 0 0 3px var(--sky)}
+.opt{transition:border-color .15s,background-color .15s}
+.opt:hover{border-color:var(--line-3)}
+.opt:has(input:checked){border-color:var(--line-ink) !important;background:var(--ok-0) !important;box-shadow:inset 0 0 0 1px var(--line-ink)}
+.opt:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+@media (min-width:1024px){.sticky-d{position:sticky;top:24px;align-self:flex-start}}
+.optb{transition:background-color .12s}
+.optb:hover{background:var(--fill-1) !important}
+.pop{animation:popIn .18s cubic-bezier(.22,1,.36,1) both;transform-origin:top center}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+
+/* --- Scrollbars --- */
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;border:4px solid transparent;background-clip:padding-box;min-height:40px}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--ink) 36%,transparent);border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:active{background:color-mix(in srgb,var(--ink) 50%,transparent);border:3px solid transparent;background-clip:padding-box}
+@supports (-moz-appearance:none){*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 24%,transparent) transparent}}
+/* --- Liquid glass --- */
+.lg-page{--gbg:var(--glass-bg);--gbd:var(--glass-line);--gsh:var(--glass-shadow);--gblur:blur(24px) saturate(180%);
+background:var(--page-bg) !important;background-attachment:fixed !important}
+.lg-page [style*="background: var(--surface); border: 1px solid var(--line)"],.lg-page .card[style*="background: var(--surface)"],.lg-page details[style*="background: var(--surface)"]{background:var(--gbg) !important;border-color:var(--gbd) !important;box-shadow:var(--gsh) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page [style*="border-radius: 24px"]{border-radius:30px !important}
+.lg-page [style*="border-radius: 20px"]{border-radius:26px !important}
+.lg-page .btn{border-radius:999px !important}
+.lg-page .btn-accent{background:linear-gradient(180deg,var(--accent-hi) 0%,var(--accent) 55%,var(--accent-lo) 100%) !important;box-shadow:var(--accent-glow) !important}
+.lg-page .btn-dark{background:linear-gradient(180deg,var(--inv-4),var(--inv-1)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 18%,transparent),0 12px 26px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
+.lg-page .btn-line,.lg-page .btn-ghost-d{border-radius:999px !important}
+.lg-page .fld{border-radius:16px !important;background:var(--field-bg) !important;border-color:var(--field-line) !important}
+.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:4px !important;box-shadow:none !important}
+.lg-page [role="tablist"] button,.lg-page [role="group"] button{border-radius:999px !important}
+.lg-page header{background:transparent !important;border-bottom:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding-top:12px}
+.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 32px !important}
+.lg-page .c1,.lg-page .c2,.lg-page .c3{background:linear-gradient(180deg,color-mix(in srgb,var(--night-glass-1) 62%,transparent),color-mix(in srgb,var(--night-glass-2) 50%,transparent)) !important;border-color:color-mix(in srgb,var(--white) 20%,transparent) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-radius:999px !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 22%,transparent),0 14px 30px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
+.lg-page .c1 > span,.lg-page .c2 > span,.lg-page .c3 > span{border-radius:999px !important}
+.lg-page .stats{background:transparent !important;border:none !important;box-shadow:none !important;overflow:visible !important;gap:12px !important}
+.lg-page .stats li{background:var(--gbg) !important;border:1px solid var(--gbd);box-shadow:var(--gsh);border-radius:30px;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page .mcta{left:12px !important;right:12px !important;bottom:12px !important;border-radius:30px;border:1px solid var(--gbd) !important;background:var(--bar-bg) !important;box-shadow:var(--gsh)}
+.lg-page .mmenu{top:84px !important;background:var(--scrim) !important}
+.lg-page .mmenu nav{margin:0 12px;border-radius:30px;background:var(--gbg) !important;border:1px solid var(--gbd) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
+.lg-page .pop{background:var(--gbg) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border-color:var(--gbd) !important;border-radius:22px !important}
+.lg-page .opt{border-radius:20px !important}
+@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 20px !important}}
+.chk-in{position:absolute;top:2px;left:2px;opacity:0;width:1px;height:1px;pointer-events:none}
+.chk-box{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--white) 38%,transparent);background:color-mix(in srgb,var(--white) 6%,transparent);display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.chk-in:not(:checked) + .chk-box svg{visibility:hidden}.chk-box svg{transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
+.chk-in:checked + .chk-box{background:linear-gradient(180deg,var(--accent-hi),var(--accent));border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 75%,transparent)}
+.chk-in:checked + .chk-box svg{opacity:1;transform:none}
+.chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
+label:hover > .chk-box{border-color:color-mix(in srgb,var(--white) 65%,transparent)}
+@media (prefers-reduced-motion:reduce){.chk-box,.chk-box svg{transition:none}}
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+@media (max-width:767px){.step-label{display:none !important}.hide-m{display:none !important}[style*="max-width: 1264px"]{padding-left:20px !important;padding-right:20px !important}a[href="check.html"]{width:100%;justify-content:center}}
+@media (max-width:767px){ol[aria-label="Шаги оформления"]>li{flex:none !important}ol[aria-label="Шаги оформления"]>li[aria-current="step"]{flex:1 1 auto !important}li[aria-current="step"] .step-label{display:flex !important}}
+.mstep{display:flex;flex-direction:column;gap:2px}
+@media (max-width:767px){header [style*="background: var(--info-1)"]{display:none !important}}
+header .theme-btn,header .menu-btn{width:40px !important;height:40px !important;border-radius:999px !important;background:transparent !important;border-color:transparent !important;color:var(--ink)}header .theme-btn:hover,header .menu-btn:hover{background:var(--fill-1) !important}
+/* polish:begin — этап 1 */
+html,body{overflow-x:clip}
+.btn-accent,.btn-dark,.btn-ghost-d,.btn-line,.nav a,[role="tab"],button.ans[style^="height"]{white-space:nowrap}
+@media (max-width:359px){[role="tab"]{gap:4px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p,li,dd{text-wrap:pretty}
+.stats .big{font-variant-numeric:tabular-nums}
+button:disabled,.btn[aria-disabled="true"]{cursor:not-allowed}
+.lg-page .btn-accent:disabled,.btn-accent:disabled{background:var(--night-5) !important;color:var(--night-ink-3) !important;box-shadow:none !important}
+.chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
+label:has(> .chk-in:focus-visible){outline:2px solid var(--sky);outline-offset:4px;border-radius:8px}
+a.btn.full-m{white-space:nowrap}
+@media (max-width:1023px){.nav{display:none !important}.menu-btn{display:inline-flex !important}}
+/* polish:end */
+/* app:begin — этап 4, экраны приложения в системе новой главной */
+.lg-page header{background:var(--night) !important;padding-top:0 !important;border-bottom:0 !important}
+.lg-page header > div[style]{max-width:1264px !important;border-radius:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:0 32px !important;margin:0 auto !important}
+.lg-page header > div > a,.lg-page header .theme-btn{color:var(--white) !important}
+.lg-page header [style*="color: var(--ink-3)"]{color:var(--night-ink-2) !important}
+.lg-page header .theme-btn:hover{background:color-mix(in srgb,var(--white) 10%,transparent) !important}
+@media (max-width:767px){.lg-page header > div[style]{padding:0 20px !important}}
+.lg-page [style*="background: var(--surface); border: 1px solid var(--line)"]{background:var(--surface) !important;border-color:var(--line) !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lg-page [style*="border-radius: 24px"]{border-radius:24px !important}
+.lg-page [style*="border-radius: 20px"]{border-radius:20px !important}
+.lg-page ol[aria-label="Шаги оформления"]{background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important;gap:12px !important}
+.lg-page ol[aria-label="Шаги оформления"] > li{border-radius:0 !important;background:transparent !important;box-shadow:none !important;border-top:3px solid var(--line);padding:12px 0 0 !important}
+.lg-page ol[aria-label="Шаги оформления"] > li:has(~ li[aria-current="step"]){border-top-color:var(--accent-deep)}
+.lg-page ol[aria-label="Шаги оформления"] > li[aria-current="step"]{border-top-color:var(--ink)}
+.lg-page label a{white-space:nowrap}
+[hidden]{display:none !important}
+:root{--seg-on:var(--surface)}
+:root[data-theme=dark]{--seg-on:var(--fill-5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--seg-on:var(--fill-5)}}
+.lg-page [role="tablist"] [role="tab"][aria-selected="true"]{background:var(--seg-on) !important}
+/* app:end */
+/* file:begin — шаг 1, загрузка файла */
+.file-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start}
+@media (max-width:1023px){.file-grid{grid-template-columns:minmax(0,1fr)}}
+.file-main,.file-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+.file-head{display:flex;flex-direction:column;gap:8px}
+.file-head h1{margin:0;font-size:clamp(32px,4vw,44px);line-height:1.08;letter-spacing:-0.03em;font-weight:800;overflow-wrap:break-word;min-width:0}
+.file-head p{margin:0;font-size:17px;line-height:1.5;color:var(--ink-3)}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:360px;padding:40px 24px;border:2px dashed var(--line-3);border-radius:24px;background:var(--surface);text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
+.drop:hover{border-color:var(--ink-3)}
+.drop.is-over{border-color:var(--accent-deep);background:var(--ok-1)}
+.drop:has(.sr:focus-visible){outline:3px solid var(--sky);outline-offset:3px}
+.drop-t{font-size:20px;font-weight:800}
+.drop-or,.drop-hint{font-size:14px;color:var(--ink-3)}
+.drop-btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;background:var(--accent);color:var(--night);font-weight:700;font-size:16px}
+.file-alert{display:flex;gap:12px;align-items:flex-start;padding:16px 20px;border-radius:16px;background:var(--err-1);color:var(--err-ink);font-size:15px;line-height:1.45}
+.file-alert strong{font-weight:800}
+.file-alert span{color:var(--ink-2)}
+.file-card{display:flex;flex-direction:column;gap:20px;padding:24px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.file-row{display:flex;gap:16px;align-items:center}
+.file-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.file-name{font-weight:800;font-size:16px;padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-sub{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:999px;background:var(--fill-2);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent-deep);transform-origin:left;transition:transform .2s linear}
+.file-ok{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:8px 12px;border-radius:12px;background:var(--ok-2);color:var(--ok-ink);font-size:15px;font-weight:700}
+.file-actions{display:flex;flex-wrap:wrap;gap:12px}
+.file-demo{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:15px;color:var(--ink-3)}
+.link-btn,.file-demo a{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:transparent;font:700 15px var(--font-ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link-btn:hover,.file-demo a:hover{text-decoration-thickness:2px}
+.link-btn:focus-visible,.file-demo a:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+.file-note{margin:0;font-size:14px;color:var(--ink-3)}
+.pre-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.5;color:var(--ink-3)}
+.pre-list b{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){.drop,.bar span{transition:none}}
+@media (pointer:coarse){.drop-or{display:none}}
+@media (max-width:767px){.drop{min-height:260px}.file-actions > *{flex:1 1 100%;justify-content:center}}
+/* file:end */
+</style>
+
+<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:4px 12px;border-radius:999px;opacity:.85;pointer-events:none}body:has(ol[aria-label="Шаги оформления"]) .demo-badge{display:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
+</head>
+<body>
+<template id="tpl">
+
+<div class="flipin lg-page" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh">
+
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1264px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; color: var(--ink)">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--night)"></rect><path d="M10.5 7.5h7l5 5v11a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M17.5 7.5v5h5" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M12.5 15.5h5.5M12.5 18.5h3.5" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--night-ink-4)"></path><circle cx="22.5" cy="22.5" r="5.5" stroke-width="1.5" style="fill: var(--accent); stroke: var(--night)"></circle><path d="M20.2 22.6l1.6 1.6 3-3.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"></path></svg>
+Оформление</a>
+<div class="hdr-r"><span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px; background: var(--info-1); color: var(--info-ink); font-size: 13px; font-weight: 700">
+<span style="width: 22px; height: 22px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span>
+<span>Демонстрация<span class="hide-m">, платежи отключены</span></span></span>
+<button type="button" class="theme-btn" onclick="{{toggleTheme}}" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button></div>
+</div>
+</header>
+
+<div style="max-width: 1264px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-direction: column; gap: 28px">
+
+<ol aria-label="Шаги оформления" style="margin: 0; padding: 6px; list-style: none; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px">
+<li aria-current="step" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span class="tone-light" style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night)"><path d="M12 15V4"></path><path d="M7.5 8.5L12 4l4.5 4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 1</span><span style="font-size: 14px; font-weight: 800">Файл</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0; color: var(--ink-3)"><span style="font-size: 12px; font-weight: 700">Шаг 2</span><span style="font-size: 14px; font-weight: 700">Требования</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M20 12a8 8 0 1 1-2.3-5.6"></path><path d="M20 4v4h-4"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0; color: var(--ink-3)"><span style="font-size: 12px; font-weight: 700">Шаг 3</span><span style="font-size: 14px; font-weight: 700">Проверка структуры</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0; color: var(--ink-3)"><span style="font-size: 12px; font-weight: 700">Шаг 4</span><span style="font-size: 14px; font-weight: 700">Результат и оплата</span></span></li>
+</ol>
+
+<div class="file-grid">
+<section aria-labelledby="drop-h" class="file-main">
+<div class="file-head">
+<h1 id="drop-h">Загрузите работу</h1>
+<p>Один документ DOCX до 20 МБ. Предпросмотр и отчёт увидите до оплаты.</p>
+</div>
+
+<sc-if value="{{isError}}">
+<div role="alert" class="file-alert">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--err-ink)"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.01"></path></svg>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<strong>{{errTitle}}</strong>
+<span>{{errText}}</span>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showDrop}}">
+<label class="drop {{dropCls}}" onDragEnter="{{dragOn}}" onDragOver="{{dragOn}}" onDragLeave="{{dragOff}}" onDrop="{{dropFile}}">
+<input class="sr" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange="{{pickFile}}" aria-describedby="drop-hint">
+<svg width="56" height="64" viewBox="0 0 48 58" aria-hidden="true"><path d="M6 1.5h24l16.5 16.5V52A4.5 4.5 0 0 1 42 56.5H6A4.5 4.5 0 0 1 1.5 52V6A4.5 4.5 0 0 1 6 1.5z" stroke-width="1.5" stroke-linejoin="round" style="fill: var(--sheet); stroke: var(--line-3)"></path><path d="M30 1.5V14a4 4 0 0 0 4 4h12.5" fill="none" stroke-width="1.5" stroke-linejoin="round" style="stroke: var(--line-3)"></path><path d="M24 42V27M18 33l6-6 6 6" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--ink)"></path></svg>
+<span class="drop-t">{{dropTitle}}</span>
+<span class="drop-or">или</span>
+<span class="btn btn-accent tone-light drop-btn">Выбрать файл</span>
+<span id="drop-hint" class="drop-hint">DOCX до 20 МБ, один файл</span>
+</label>
+</sc-if>
+
+<sc-if value="{{isLoading}}">
+<div role="status" aria-live="polite" class="file-card">
+<div class="file-row">
+<svg width="40" height="48" viewBox="0 0 48 58" aria-hidden="true" style="flex: none"><path d="M6 1.5h24l16.5 16.5V52A4.5 4.5 0 0 1 42 56.5H6A4.5 4.5 0 0 1 1.5 52V6A4.5 4.5 0 0 1 6 1.5z" stroke-width="1.5" stroke-linejoin="round" style="fill: var(--sheet); stroke: var(--line-3)"></path></svg>
+<div class="file-meta"><span class="file-name" title="{{fileName}}">{{fileName}}</span><span class="file-sub">{{fileSize}}, загружаем {{pct}}%</span></div>
+<button type="button" class="btn btn-line" onClick="{{reset}}" style="height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px var(--font-ui); cursor: pointer">Отменить</button>
+</div>
+<div class="bar" aria-hidden="true"><span style="transform: scaleX({{ratio}})"></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}">
+<div role="status" class="file-card">
+<div class="file-row">
+<svg width="40" height="48" viewBox="0 0 48 58" aria-hidden="true" style="flex: none"><path d="M6 1.5h24l16.5 16.5V52A4.5 4.5 0 0 1 42 56.5H6A4.5 4.5 0 0 1 1.5 52V6A4.5 4.5 0 0 1 6 1.5z" stroke-width="1.5" stroke-linejoin="round" style="fill: var(--sheet); stroke: var(--line-3)"></path></svg>
+<div class="file-meta"><span class="file-name" title="{{fileName}}">{{fileName}}</span><span class="file-sub">{{fileSize}}</span></div>
+</div>
+<div class="file-ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: currentColor"><path d="M5 12l5 5 9-10"></path></svg>Файл принят</div>
+<div class="file-actions">
+<a href="upload.html" class="btn btn-accent tone-light" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 16px; text-decoration: none">Дальше: требования<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button type="button" class="btn btn-line" onClick="{{reset}}" style="height: 52px; padding: 0 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 15px var(--font-ui); cursor: pointer">Заменить файл</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showDemo}}">
+<div class="file-demo">
+<span>Нет файла под рукой?</span>
+<button type="button" class="link-btn" onClick="{{tryDemo}}">Попробовать на демо-курсовой</button>
+<a href="assets/demo/kursovaya_demo.docx" download="kursovaya_demo.docx">Скачать демо-файл</a>
+</div>
+</sc-if>
+<p class="file-note">В демо файл никуда не отправляется: проверяются только имя и размер.</p>
+</section>
+
+<aside aria-labelledby="before-h" class="file-side">
+<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<h2 id="before-h" style="margin: 0; font-size: 18px; font-weight: 800">Перед загрузкой</h2>
+<ul class="pre-list">
+<li><b>Только DOCX.</b> DOC, DOCM и PDF пересохраните в Word: «Файл», «Сохранить как», тип «Документ Word (.docx)».</li>
+<li><b>Без пароля.</b> Защищённые и повреждённые файлы мы открыть не сможем.</li>
+<li><b>Формулы сохраняются.</b> Их оформление автоматически пока не исправляется.</li>
+<li><b>Решение о допуске принимает кафедра.</b> Мы применяем выбранные параметры и показываем, что проверить вручную.</li>
+</ul>
+</div>
+<p style="margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--ink-3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"></path></svg>Файлы удаляются через 24 часа после загрузки или сразу по кнопке «Удалить файлы».</p>
+</aside>
+</div>
+</div>
+
+</div>
+</template>
+<div id="app"></div>
+<div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
+<script src="dc-lite.js"></script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { phase: 'idle', over: false, name: '', size: 0, pct: 0, errTitle: '', errText: '' };
+    this.timer = null;
+    this.touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  fmt(b) {
+    if (b < 1048576) return Math.max(1, Math.round(b / 1024)) + ' КБ';
+    return (b / 1048576).toFixed(1).replace('.', ',') + ' МБ';
+  }
+  problem(f) {
+    const ext = (f.name.match(/\.([^.]+)$/) || [, ''])[1].toLowerCase();
+    if (ext !== 'docx') {
+      const what = ext ? 'Вы выбрали ' + ext.toUpperCase() + ', а нужен DOCX.' : 'У файла нет расширения, а нужен DOCX.';
+      return ['Этот формат не принимаем', what + ' Пересохраните работу в Word: «Файл», «Сохранить как», тип «Документ Word (.docx)».'];
+    }
+    if (f.size === 0) return ['Файл пустой', 'В нём нет данных. Сохраните работу в Word ещё раз и загрузите заново.'];
+    if (f.size > 20 * 1048576) return ['Файл больше 20 МБ', 'Ваш файл весит ' + this.fmt(f.size) + '. Обычно размер дают крупные рисунки: сожмите их в Word и сохраните файл заново.'];
+    return null;
+  }
+  take(files) {
+    clearInterval(this.timer);
+    if (!files || !files.length) return;
+    if (files.length > 1) {
+      this.setState({ phase: 'error', over: false, errTitle: 'Нужен один файл', errText: 'Работа загружается одним документом DOCX. Перетащите только его.' });
+      return;
+    }
+    const f = files[0];
+    const bad = this.problem(f);
+    if (bad) { this.setState({ phase: 'error', over: false, errTitle: bad[0], errText: bad[1] }); return; }
+    this.start(f.name, f.size);
+  }
+  start(name, size) {
+    clearInterval(this.timer);
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.setState({ phase: 'loading', over: false, name: name, size: size, pct: reduce ? 100 : 0 });
+    this.timer = setInterval(() => {
+      const p = Math.min(100, this.state.pct + 12);
+      if (p >= 100 && this.state.pct >= 100) { clearInterval(this.timer); this.setState({ phase: 'done' }); return; }
+      this.setState({ pct: p });
+    }, 140);
+  }
+  renderVals() {
+    const s = this.state;
+    const loading = s.phase === 'loading', done = s.phase === 'done', error = s.phase === 'error';
+    return {
+      isError: error,
+      isLoading: loading,
+      isDone: done,
+      showDrop: s.phase === 'idle' || error,
+      showDemo: s.phase === 'idle' || error,
+      dropCls: s.over ? 'is-over' : '',
+      dropTitle: s.over ? 'Отпустите файл' : (error ? 'Попробуйте другой файл' : (this.touch ? 'Выберите DOCX на устройстве' : 'Перетащите DOCX сюда')),
+      errTitle: s.errTitle,
+      errText: s.errText,
+      fileName: s.name,
+      fileSize: this.fmt(s.size),
+      pct: s.pct,
+      ratio: (s.pct / 100).toFixed(2),
+      dragOn: (e) => { e.preventDefault(); if (!this.state.over) this.setState({ over: true }); },
+      dragOff: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) this.setState({ over: false }); },
+      dropFile: (e) => { e.preventDefault(); this.take(e.dataTransfer && e.dataTransfer.files); },
+      pickFile: (e) => { const fs = e.target.files; this.take(fs); e.target.value = ''; },
+      tryDemo: () => this.start('kursovaya_demo.docx', 38177),
+      reset: () => { clearInterval(this.timer); this.setState({ phase: 'idle', over: false, pct: 0 }); }
+    };
+  }
+}
+
+function __toggleTheme() {
+  var r = document.documentElement, cur = r.getAttribute('data-theme');
+  if (!cur) cur = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+}
+(function () { try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+(function () {
+  var rv = Component.prototype.renderVals;
+  Component.prototype.renderVals = function () { var v = (rv ? rv.call(this) : null) || {}; v.toggleTheme = __toggleTheme; return v; };
+})();
+
+window.dcMount(Component, document.getElementById('tpl'), document.getElementById('app'));
+</script>
+</body>
+</html>
