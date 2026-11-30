@@ -13,7 +13,7 @@
 <style>
 /* Hallmark · checked: 2026-11-30 · genre: modern-minimal (inferred)
  * floor: 3 open (19 Russian grammatical dash, 62 unchecked-state tick, 73 result report list) · fixed: 2a, 26a, 34, 40, 48, 49a, 54, 58, 63, 67, 7a, 26b, F6, F23, F26 · structural: printed (8, 9, 39b, 42, 44c, 59, 73, 80)
- * built: the project · redesign: polish · v2.0.0 */
+ * built: the project · redesign: full (app screens) · shape: app screen · nav: slab · v2.0.0 */
 /* Hallmark · dismissed 19 · the flagged dash is the Russian grammatical тире between subject and predicate, which Russian punctuation requires */
 /* Hallmark · dismissed 62 · the tick inside .chk-box is hidden until its checkbox is :checked, a pure-CSS state (.chk-in:checked + .chk-box svg), not a script reveal */
 
@@ -167,7 +167,7 @@ html,body{background:var(--page)}
 .theme-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
 .theme-btn:hover{border-color:var(--ink-3)}.theme-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--sky)}
 .ico-sun{display:var(--sun)}.ico-moon{display:var(--moon)}
-.hdr-r{display:flex;gap:10px;align-items:center}
+.hdr-r{display:flex;gap:12px;align-items:center}
 body{margin:0;background:var(--page)}
 a{color:var(--ink)}a:hover{color:var(--ink)}
 *{box-sizing:border-box}
@@ -175,7 +175,7 @@ a{color:var(--ink)}a:hover{color:var(--ink)}
 .btn{transition:background-color .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),opacity .15s}
 .btn:active{transform:scale(.98)}
 .btn-accent:hover{background:var(--accent-hover) !important}
-.fld{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font:500 16px var(--font-ui);color:var(--ink);background:var(--surface)}
+.fld{width:100%;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font:500 16px var(--font-ui);color:var(--ink);background:var(--surface)}
 .fld:focus{outline:none;border-color:var(--line-ink);box-shadow:0 0 0 3px var(--sky)}
 .chk path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .45s cubic-bezier(.22,1,.36,1) .1s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -202,10 +202,10 @@ background:var(--page-bg) !important;background-attachment:fixed !important}
 .lg-page .btn-dark{background:linear-gradient(180deg,var(--inv-4),var(--inv-1)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 18%,transparent),0 12px 26px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
 .lg-page .btn-line,.lg-page .btn-ghost-d{border-radius:999px !important}
 .lg-page .fld{border-radius:16px !important;background:var(--field-bg) !important;border-color:var(--field-line) !important}
-.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:3px !important;box-shadow:none !important}
+.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:4px !important;box-shadow:none !important}
 .lg-page [role="tablist"] button,.lg-page [role="group"] button{border-radius:999px !important}
 .lg-page header{background:transparent !important;border-bottom:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding-top:12px}
-.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 10px 0 22px !important}
+.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 32px !important}
 .lg-page .c1,.lg-page .c2,.lg-page .c3{background:linear-gradient(180deg,color-mix(in srgb,var(--night-glass-1) 62%,transparent),color-mix(in srgb,var(--night-glass-2) 50%,transparent)) !important;border-color:color-mix(in srgb,var(--white) 20%,transparent) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-radius:999px !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 22%,transparent),0 14px 30px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
 .lg-page .c1 > span,.lg-page .c2 > span,.lg-page .c3 > span{border-radius:999px !important}
 .lg-page .stats{background:transparent !important;border:none !important;box-shadow:none !important;overflow:visible !important;gap:12px !important}
@@ -215,17 +215,17 @@ background:var(--page-bg) !important;background-attachment:fixed !important}
 .lg-page .mmenu nav{margin:0 12px;border-radius:30px;background:var(--gbg) !important;border:1px solid var(--gbd) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
 .lg-page .pop{background:var(--gbg) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border-color:var(--gbd) !important;border-radius:22px !important}
 .lg-page .opt{border-radius:20px !important}
-@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 6px 0 14px !important}}
+@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 20px !important}}
 .chk-in{position:absolute;top:2px;left:2px;opacity:0;width:1px;height:1px;pointer-events:none}
 .chk-box{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--white) 38%,transparent);background:color-mix(in srgb,var(--white) 6%,transparent);display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s,box-shadow .15s}
-.chk-in:not(:checked) + .chk-box svg{opacity:0;transform:scale(.6)}.chk-box svg{transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
+.chk-in:not(:checked) + .chk-box svg{visibility:hidden}.chk-box svg{transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
 .chk-in:checked + .chk-box{background:linear-gradient(180deg,var(--accent-hi),var(--accent));border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 75%,transparent)}
 .chk-in:checked + .chk-box svg{opacity:1;transform:none}
 .chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
 label:hover > .chk-box{border-color:color-mix(in srgb,var(--white) 65%,transparent)}
 @media (prefers-reduced-motion:reduce){.chk-box,.chk-box svg{transition:none}}
 @media (max-width:1023px){.report{order:-1}}
-@media (max-width:767px){[style*="max-width: 1264px"]{padding-left:20px !important;padding-right:20px !important}header [style*="height: 64px"]{height:auto !important;min-height:64px;padding-top:10px !important;padding-bottom:10px !important;flex-wrap:wrap}[style*="height: 900px"]{height:520px !important;padding:16px !important}}
+@media (max-width:767px){[style*="max-width: 1264px"]{padding-left:20px !important;padding-right:20px !important}header [style*="height: 64px"]{height:auto !important;min-height:64px;padding-top:8px !important;padding-bottom:8px !important;flex-wrap:wrap}[style*="height: 900px"]{height:520px !important;padding:16px !important}}
 @media (max-width:767px){header .timer{display:none !important}}
 @media (max-width:767px){.step-label{display:none !important}}
 @media (max-width:767px){ol[aria-label="Шаги оформления"]>li{flex:none !important}ol[aria-label="Шаги оформления"]>li[aria-current="step"]{flex:1 1 auto !important}li[aria-current="step"] .step-label{display:flex !important}}
@@ -235,7 +235,7 @@ header .theme-btn,header .menu-btn{width:40px !important;height:40px !important;
 /* polish:begin — этап 1 */
 html,body{overflow-x:clip}
 .btn-accent,.btn-dark,.btn-ghost-d,.btn-line,.nav a,[role="tab"],button.ans[style^="height"]{white-space:nowrap}
-@media (max-width:359px){[role="tab"]{gap:6px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
+@media (max-width:359px){[role="tab"]{gap:4px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
 h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
 p,li,dd{text-wrap:pretty}
 .stats .big{font-variant-numeric:tabular-nums}
@@ -246,12 +246,29 @@ label:has(> .chk-in:focus-visible){outline:2px solid var(--sky);outline-offset:4
 a.btn.full-m{white-space:nowrap}
 @media (max-width:1023px){.nav{display:none !important}.menu-btn{display:inline-flex !important}}
 /* polish:end */
+/* app:begin — этап 4, экраны приложения в системе новой главной */
+.lg-page header{background:var(--night) !important;padding-top:0 !important;border-bottom:0 !important}
+.lg-page header > div[style]{max-width:1264px !important;border-radius:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:0 32px !important;margin:0 auto !important}
+.lg-page header > div > a,.lg-page header .theme-btn{color:var(--white) !important}
+.lg-page header [style*="color: var(--ink-3)"]{color:var(--night-ink-2) !important}
+.lg-page header .theme-btn:hover{background:color-mix(in srgb,var(--white) 10%,transparent) !important}
+@media (max-width:767px){.lg-page header > div[style]{padding:0 20px !important}}
+.lg-page [style*="background: var(--surface); border: 1px solid var(--line)"]{background:var(--surface) !important;border-color:var(--line) !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lg-page [style*="border-radius: 24px"]{border-radius:24px !important}
+.lg-page [style*="border-radius: 20px"]{border-radius:20px !important}
+.lg-page ol[aria-label="Шаги оформления"]{background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important;gap:12px !important}
+.lg-page ol[aria-label="Шаги оформления"] > li{border-radius:0 !important;background:transparent !important;box-shadow:none !important;border-top:3px solid var(--line);padding:12px 0 0 !important}
+.lg-page ol[aria-label="Шаги оформления"] > li:has(~ li[aria-current="step"]){border-top-color:var(--accent-deep)}
+.lg-page ol[aria-label="Шаги оформления"] > li[aria-current="step"]{border-top-color:var(--ink)}
+.lg-page label a{white-space:nowrap}
+.report{order:0}.report .rep-card{order:1}.report ul{max-height:none !important;overflow:visible !important}
+[hidden]{display:none !important}
+/* app:end */
 </style>
 
-<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:6px 10px;border-radius:999px;opacity:.85;pointer-events:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
+<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:4px 12px;border-radius:999px;opacity:.85;pointer-events:none}body:has(ol[aria-label="Шаги оформления"]) .demo-badge{display:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
 </head>
 <body>
-<div id="app"></div>
 <template id="tpl">
 
 <div class="lg-page" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh">
@@ -328,7 +345,7 @@ a.btn.full-m{white-space:nowrap}
 </section>
 
 <aside class="report" aria-labelledby="rep-h" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div class="rep-card" style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
 <h2 id="rep-h" style="margin: 0; font-size: 18px; font-weight: 800">Отчёт</h2>
 <div role="group" aria-label="Фильтр замечаний" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
@@ -380,6 +397,7 @@ a.btn.full-m{white-space:nowrap}
 </div>
 </div>
 </template>
+<div id="app"></div>
 <div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
 <script src="dc-lite.js"></script>
 <script>

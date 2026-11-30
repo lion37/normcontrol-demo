@@ -352,10 +352,9 @@ header.slab .theme-btn:hover,header.slab .menu-btn:hover{background:color-mix(in
 /* main:end */
 </style>
 
-<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:6px 10px;border-radius:999px;opacity:.85;pointer-events:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
+<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:4px 12px;border-radius:999px;opacity:.85;pointer-events:none}body:has(ol[aria-label="Шаги оформления"]) .demo-badge{display:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
 </head>
 <body>
-<div id="app"></div>
 <template id="tpl">
 
 <div style="background: var(--page); overflow-x: clip">
@@ -628,6 +627,7 @@ header.slab .theme-btn:hover,header.slab .menu-btn:hover{background:color-mix(in
 </div>
 </div>
 </template>
+<div id="app"></div>
 <div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
 <script src="dc-lite.js"></script>
 <script>

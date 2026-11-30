@@ -13,7 +13,8 @@
 <style>
 /* Hallmark · checked: 2026-11-30 · genre: modern-minimal (inferred)
  * floor: 3 open (19 Russian grammatical dash, 62 unchecked-state tick, 73 result report list) · fixed: 2a, 26a, 34, 40, 48, 49a, 54, 58, 63, 67, 7a, 26b, F6, F23, F26 · structural: printed (8, 9, 39b, 42, 44c, 59, 73, 80)
- * built: the project · redesign: polish · v2.0.0 */
+ * built: the project · redesign: full (app screens) · shape: app screen · nav: slab · v2.0.0 */
+/* Hallmark · waive 72 · the flagged div clips the long DOCX file name with an ellipsis · the full name stays in its title attribute */
 /* Hallmark · dismissed 19 · the flagged dash is the Russian grammatical тире between subject and predicate, which Russian punctuation requires */
 /* Hallmark · dismissed 62 · the tick inside .chk-box is hidden until its checkbox is :checked, a pure-CSS state (.chk-in:checked + .chk-box svg), not a script reveal */
 
@@ -167,7 +168,7 @@ html,body{background:var(--page)}
 .theme-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
 .theme-btn:hover{border-color:var(--ink-3)}.theme-btn:focus-visible{outline:none;box-shadow:0 0 0 3px var(--sky)}
 .ico-sun{display:var(--sun)}.ico-moon{display:var(--moon)}
-.hdr-r{display:flex;gap:10px;align-items:center}
+.hdr-r{display:flex;gap:12px;align-items:center}
 body{margin:0;background:var(--page)}
 .flipin{animation:riseIn .5s cubic-bezier(.22,1,.36,1) backwards}
 @keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -184,7 +185,7 @@ a{color:var(--ink)}a:hover{color:var(--ink)}
 .panel{animation:panelIn .22s cubic-bezier(.22,1,.36,1) both}
 @keyframes panelIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.panel{animation:none}}
-.fld{width:100%;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:12px;font:600 16px var(--font-ui);color:var(--ink);background:var(--surface);appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+.fld{width:100%;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;font:600 16px var(--font-ui);color:var(--ink);background:var(--surface);appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
 .fld:hover{border-color:var(--line-3)}
 .fld:focus{outline:none;border-color:var(--line-ink);box-shadow:0 0 0 3px var(--sky)}
 .opt{transition:border-color .15s,background-color .15s}
@@ -217,10 +218,10 @@ background:var(--page-bg) !important;background-attachment:fixed !important}
 .lg-page .btn-dark{background:linear-gradient(180deg,var(--inv-4),var(--inv-1)) !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 18%,transparent),0 12px 26px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
 .lg-page .btn-line,.lg-page .btn-ghost-d{border-radius:999px !important}
 .lg-page .fld{border-radius:16px !important;background:var(--field-bg) !important;border-color:var(--field-line) !important}
-.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:3px !important;box-shadow:none !important}
+.lg-page [role="tablist"]{background:var(--seg-bg) !important;border:none !important;border-radius:999px !important;padding:4px !important;box-shadow:none !important}
 .lg-page [role="tablist"] button,.lg-page [role="group"] button{border-radius:999px !important}
 .lg-page header{background:transparent !important;border-bottom:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding-top:12px}
-.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 10px 0 22px !important}
+.lg-page header > div[style]{max-width:1200px !important;border-radius:999px;background:var(--bar-bg);border:1px solid var(--gbd);box-shadow:var(--gsh);-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);padding:0 32px !important}
 .lg-page .c1,.lg-page .c2,.lg-page .c3{background:linear-gradient(180deg,color-mix(in srgb,var(--night-glass-1) 62%,transparent),color-mix(in srgb,var(--night-glass-2) 50%,transparent)) !important;border-color:color-mix(in srgb,var(--white) 20%,transparent) !important;-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border-radius:999px !important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 22%,transparent),0 14px 30px -12px color-mix(in srgb,var(--shade) 55%,transparent) !important}
 .lg-page .c1 > span,.lg-page .c2 > span,.lg-page .c3 > span{border-radius:999px !important}
 .lg-page .stats{background:transparent !important;border:none !important;box-shadow:none !important;overflow:visible !important;gap:12px !important}
@@ -230,10 +231,10 @@ background:var(--page-bg) !important;background-attachment:fixed !important}
 .lg-page .mmenu nav{margin:0 12px;border-radius:30px;background:var(--gbg) !important;border:1px solid var(--gbd) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur)}
 .lg-page .pop{background:var(--gbg) !important;-webkit-backdrop-filter:var(--gblur);backdrop-filter:var(--gblur);border-color:var(--gbd) !important;border-radius:22px !important}
 .lg-page .opt{border-radius:20px !important}
-@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 6px 0 14px !important}}
+@media (max-width:767px){.lg-page header{padding-top:8px}.lg-page header > div[style]{margin:0 12px !important;padding:0 20px !important}}
 .chk-in{position:absolute;top:2px;left:2px;opacity:0;width:1px;height:1px;pointer-events:none}
 .chk-box{flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--white) 38%,transparent);background:color-mix(in srgb,var(--white) 6%,transparent);display:flex;align-items:center;justify-content:center;transition:background-color .15s,border-color .15s,box-shadow .15s}
-.chk-in:not(:checked) + .chk-box svg{opacity:0;transform:scale(.6)}.chk-box svg{transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
+.chk-in:not(:checked) + .chk-box svg{visibility:hidden}.chk-box svg{transition:opacity .15s,transform .18s cubic-bezier(.22,1,.36,1)}
 .chk-in:checked + .chk-box{background:linear-gradient(180deg,var(--accent-hi),var(--accent));border-color:var(--accent);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--white) 75%,transparent)}
 .chk-in:checked + .chk-box svg{opacity:1;transform:none}
 .chk-in:focus-visible + .chk-box{outline:3px solid var(--sky);outline-offset:2px}
@@ -248,7 +249,7 @@ header .theme-btn,header .menu-btn{width:40px !important;height:40px !important;
 /* polish:begin — этап 1 */
 html,body{overflow-x:clip}
 .btn-accent,.btn-dark,.btn-ghost-d,.btn-line,.nav a,[role="tab"],button.ans[style^="height"]{white-space:nowrap}
-@media (max-width:359px){[role="tab"]{gap:6px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
+@media (max-width:359px){[role="tab"]{gap:4px !important;font-size:14px !important}[role="tab"] > svg{display:none}}
 h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;min-width:0}
 p,li,dd{text-wrap:pretty}
 .stats .big{font-variant-numeric:tabular-nums}
@@ -259,12 +260,30 @@ label:has(> .chk-in:focus-visible){outline:2px solid var(--sky);outline-offset:4
 a.btn.full-m{white-space:nowrap}
 @media (max-width:1023px){.nav{display:none !important}.menu-btn{display:inline-flex !important}}
 /* polish:end */
+/* app:begin — этап 4, экраны приложения в системе новой главной */
+.lg-page header{background:var(--night) !important;padding-top:0 !important;border-bottom:0 !important}
+.lg-page header > div[style]{max-width:1264px !important;border-radius:0 !important;background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:0 32px !important;margin:0 auto !important}
+.lg-page header > div > a,.lg-page header .theme-btn{color:var(--white) !important}
+.lg-page header [style*="color: var(--ink-3)"]{color:var(--night-ink-2) !important}
+.lg-page header .theme-btn:hover{background:color-mix(in srgb,var(--white) 10%,transparent) !important}
+@media (max-width:767px){.lg-page header > div[style]{padding:0 20px !important}}
+.lg-page [style*="background: var(--surface); border: 1px solid var(--line)"]{background:var(--surface) !important;border-color:var(--line) !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lg-page [style*="border-radius: 24px"]{border-radius:24px !important}
+.lg-page [style*="border-radius: 20px"]{border-radius:20px !important}
+.lg-page ol[aria-label="Шаги оформления"]{background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important;gap:12px !important}
+.lg-page ol[aria-label="Шаги оформления"] > li{border-radius:0 !important;background:transparent !important;box-shadow:none !important;border-top:3px solid var(--line);padding:12px 0 0 !important}
+.lg-page ol[aria-label="Шаги оформления"] > li:has(~ li[aria-current="step"]){border-top-color:var(--accent-deep)}
+.lg-page ol[aria-label="Шаги оформления"] > li[aria-current="step"]{border-top-color:var(--ink)}
+.lg-page label a{white-space:nowrap}
+@media (min-width:1024px){.up-grid{align-items:stretch !important}.up-grid .sum{position:sticky;top:16px}}
+@media (max-width:1023px){.up-grid{flex-direction:column;flex-wrap:nowrap !important;align-items:stretch !important}.up-grid > section{flex:none !important}.up-grid > section:first-child{display:contents !important}.up-grid > section:last-child{order:1}.up-grid .sum{order:2}}
+[hidden]{display:none !important}
+/* app:end */
 </style>
 
-<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:6px 10px;border-radius:999px;opacity:.85;pointer-events:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
+<style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:4px 12px;border-radius:999px;opacity:.85;pointer-events:none}body:has(ol[aria-label="Шаги оформления"]) .demo-badge{display:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
 </head>
 <body>
-<div id="app"></div>
 <template id="tpl">
 
 <div class="flipin lg-page" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh">
@@ -299,9 +318,9 @@ a.btn.full-m{white-space:nowrap}
 </ol>
 <p class="mstep" style="margin: -14px 0 0; font-size: 14px; line-height: 1.45"><span style="font-weight: 800">Шаг 2 из 4: требования</span><span style="color: var(--ink-3); font-weight: 500">Файл загружен. Выберите шаблон вуза или укажите свои параметры оформления.</span></p>
 
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div class="up-grid" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 
-<section class="sticky-d" aria-labelledby="file-h" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<section aria-labelledby="file-h" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 id="file-h" style="margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em">Ваш документ</h2>
 <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; gap: 14px; align-items: center">
@@ -329,6 +348,20 @@ a.btn.full-m{white-space:nowrap}
 </div>
 
 <p style="margin: 0; display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--ink-3)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path><path d="M12 8v5l2 1.5"></path></svg>Файлы удалятся через 24 часа после загрузки. Можно удалить раньше на странице заказа.</p>
+<div class="sum" style="background: var(--inv-1); color: var(--white); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>Итоговая сводка</h3>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--sky)"><rect x="4" y="3" width="16" height="18" rx="2"></rect><rect x="8" y="7" width="8" height="10" rx=".5" stroke-dasharray="2 2"></rect></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Поля</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">{{ml}} / {{mr}} / {{mt}} / {{mb}} мм</dd></div></div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--sky)"><path d="M4 20L10 4h1l6 16M6.5 14h8"></path><path d="M19 12v8"></path></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Шрифт</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">{{font}}, 14 pt</dd></div></div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3); box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--coral) 60%,transparent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--coral-2)"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2"></path></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Интервал и отступ</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">{{interval}} / 1,5 см <span style="color: var(--coral-2)">проверьте</span></dd></div></div>
+<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--sky)"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M10.5 17h3"></path></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Номер страницы</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">Внизу по центру</dd></div></div>
+</dl>
+<label style="position: relative; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer"><input class="chk-in" type="checkbox"><span class="chk-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"><path d="M5 12l5 5 9-10"></path></svg></span>Я проверил параметры. Обработка будет выполнена именно по этой версии.</label>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between">
+<span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--night-ink-2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Изменение параметров после запуска создаёт новый расчёт</span>
+<a href="check.html" class="btn btn-accent tone-light" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 16px; text-decoration: none">Запустить обработку<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
 </section>
 
 <section aria-labelledby="req-h" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -428,25 +461,12 @@ a.btn.full-m{white-space:nowrap}
 </div>
 </sc-if>
 
-<div style="background: var(--inv-1); color: var(--white); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
-<h3 style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"></path></svg>Итоговая сводка</h3>
-<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--sky)"><rect x="4" y="3" width="16" height="18" rx="2"></rect><rect x="8" y="7" width="8" height="10" rx=".5" stroke-dasharray="2 2"></rect></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Поля</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">{{ml}} / {{mr}} / {{mt}} / {{mb}} мм</dd></div></div>
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--sky)"><path d="M4 20L10 4h1l6 16M6.5 14h8"></path><path d="M19 12v8"></path></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Шрифт</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">{{font}}, 14 pt</dd></div></div>
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3); box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--coral) 60%,transparent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--coral-2)"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M5 4v16M3 6l2-2 2 2M3 18l2 2 2-2"></path></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Интервал и отступ</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">{{interval}} / 1,5 см <span style="color: var(--coral-2)">проверьте</span></dd></div></div>
-<div style="display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 14px; background: var(--inv-3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--sky)"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M10.5 17h3"></path></svg><div><dt style="font-size: 12px; color: var(--night-ink-3)">Номер страницы</dt><dd style="margin: 2px 0 0; font-size: 14px; font-weight: 700">Внизу по центру</dd></div></div>
-</dl>
-<label style="position: relative; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer"><input class="chk-in" type="checkbox"><span class="chk-box" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"><path d="M5 12l5 5 9-10"></path></svg></span>Я проверил параметры. Обработка будет выполнена именно по этой версии.</label>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: space-between">
-<span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--night-ink-2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>Изменение параметров после запуска создаёт новый расчёт</span>
-<a href="check.html" class="btn btn-accent tone-light" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border-radius: 14px; background: var(--accent); color: var(--night); font-weight: 700; font-size: 16px; text-decoration: none">Запустить обработку<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
-</div>
-</div>
 </section>
 </div>
 </div>
 </div>
 </template>
+<div id="app"></div>
 <div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
 <script src="dc-lite.js"></script>
 <script>
