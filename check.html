@@ -278,6 +278,26 @@ a.btn.full-m{white-space:nowrap}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--seg-on:var(--fill-5)}}
 .lg-page [role="tablist"] [role="tab"][aria-selected="true"]{background:var(--seg-on) !important}
 /* app:end */
+/* mobile:begin — нижняя панель на телефоне и планшете */
+.mbar{display:none}
+@media (max-width:1023px){
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-radius:20px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 16px 40px -16px color-mix(in srgb,var(--shade) 45%,transparent);transition:transform .2s ease,opacity .2s ease}
+.mbar.is-off{transform:translateY(calc(100% + 16px));opacity:0;pointer-events:none}
+.mbar-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mbar-t b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar-t span{font-size:13px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbar-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border:0;font:700 15px var(--font-ui);text-decoration:none;white-space:nowrap;cursor:pointer}
+.lg-page{padding-bottom:88px}
+}
+@media (prefers-reduced-motion:reduce){.mbar{transition:none}}
+@media (max-width:767px){
+.qcard > .qgrid{order:2}
+.qcard > div:last-child{order:1;border-top:0 !important;padding-top:0 !important}
+div[role="radiogroup"][aria-label="Как заполнить таблицу"]{grid-template-columns:minmax(0,1fr) !important}
+.lg-page h1{font-size:32px !important}
+}
+.side [style*="font-size: 26px"]{white-space:nowrap}
+/* mobile:end */
 </style>
 
 <style>.demo-badge{position:fixed;left:12px;bottom:12px;z-index:9999;font:600 12px var(--font-ui);background:var(--night);color:var(--accent);padding:4px 12px;border-radius:999px;opacity:.85;pointer-events:none}body:has(ol[aria-label="Шаги оформления"]) .demo-badge,body:has(.demo-states) .demo-badge{display:none}@media (max-width:767px){.demo-badge{animation:demoOut .6s ease 4s forwards}}@keyframes demoOut{to{opacity:0;visibility:hidden}}</style>
@@ -482,6 +502,10 @@ a.btn.full-m{white-space:nowrap}
 </aside>
 </div>
 </div>
+<div class="mbar" role="region" aria-label="Готовность к оформлению">
+<div class="mbar-t"><b>{{progressTitle}}</b><span>{{progressSub}}</span></div>
+<a href="{{ctaHref}}" class="btn btn-accent tone-light mbar-btn" onClick="{{ctaClick}}" style="{{mbStyle}}">{{mbLabel}}</a>
+</div>
 </div>
 </template>
 <div id="app"></div>
@@ -651,6 +675,8 @@ class Component extends DCLogic {
           : 'Наша проверка повторяет 18 пунктов отчёта робота. После оформления все пункты пройдут.'),
       ctaLabel: blocked ? 'Оформить без оплаты, с отчётом' : 'Продолжить оформление',
       ctaHref: ctaOk ? 'result.html' : '#',
+      mbLabel: ctaOk ? (blocked ? 'С отчётом' : 'Продолжить') : 'К вопросу',
+      mbStyle: ctaOk ? 'background: var(--accent); color: var(--night)' : 'background: var(--inv-1); color: var(--white); box-shadow: none !important',
       ctaDisabled: ctaOk ? 'false' : 'true',
       ctaClick: (e) => { if (!ctaOk) { e.preventDefault(); const first = Q.find((q) => s.a[q.id] === null); const el = document.getElementById(first ? 'q-' + first.id : 'f-id'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (!first) el.focus(); } } },
       ctaStyle: ctaOk ? (blocked ? 'background: var(--surface); color: var(--night)' : 'background: var(--accent); color: var(--night)') : 'background: var(--night-5) !important; color: var(--night-ink-3); box-shadow: none !important; cursor: not-allowed',
