@@ -6,6 +6,22 @@
 <meta name="robots" content="noindex">
 <title>Проверка структуры: демо</title>
 <meta name="description" content="Проверка структуры работы перед оформлением: подтвердите спорные места.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121A24">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Оформление">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Проверка структуры: демо">
+<meta property="og:description" content="Проверка структуры работы перед оформлением: подтвердите спорные места.">
+<meta property="og:url" content="https://lion37.github.io/normcontrol-demo/check.html">
+<meta property="og:image" content="https://lion37.github.io/normcontrol-demo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
 <meta name="color-scheme" content="light dark">
@@ -508,7 +524,499 @@ div[role="radiogroup"][aria-label="Как заполнить таблицу"]{gr
 </div>
 </div>
 </template>
-<div id="app"></div>
+<div id="app">
+
+<div class="lg-page" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh">
+
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1264px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; color: var(--ink)">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--night)"></rect><path d="M10.5 7.5h7l5 5v11a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M17.5 7.5v5h5" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M12.5 15.5h5.5M12.5 18.5h3.5" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--night-ink-4)"></path><circle cx="22.5" cy="22.5" r="5.5" stroke-width="1.5" style="fill: var(--accent); stroke: var(--night)"></circle><path d="M20.2 22.6l1.6 1.6 3-3.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"></path></svg>
+Оформление</a>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: flex-end">
+<span class="timer" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); font-weight: 600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Файлы удалятся через 23 ч 52 мин</span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--info-1); color: var(--info-ink); font-size: 13px; font-weight: 700">Демонстрация</span><button type="button" class="theme-btn" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1264px; margin: 0 auto; padding: 32px 32px 72px; display: flex; flex-direction: column; gap: 28px">
+
+<ol aria-label="Шаги оформления" style="margin: 0; padding: 6px; list-style: none; display: flex; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px">
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--inv-2); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 1</span><span style="font-size: 14px; font-weight: 800">Файл</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--inv-2); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--accent)"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 2</span><span style="font-size: 14px; font-weight: 800">Требования</span></span></li>
+<li aria-current="step" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--ok-1); box-shadow: inset 0 0 0 1.5px var(--line-ink)">
+<span class="tone-light" style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--night)"><path d="M4 6h9M4 12h6M4 18h9"></path><path d="M15.5 13.5l2 2 4-4.5"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 12px; font-weight: 700; color: var(--ink-3)">Шаг 3</span><span style="font-size: 14px; font-weight: 800">Проверка структуры</span></span></li>
+<li style="flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px">
+<span style="flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--fill-1); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--ink-3)"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg></span>
+<span class="step-label" style="display: flex; flex-direction: column; min-width: 0; color: var(--ink-3)"><span style="font-size: 12px; font-weight: 700">Шаг 4</span><span style="font-size: 14px; font-weight: 700">Результат и оплата</span></span></li>
+</ol>
+<p class="mstep" style="margin: -14px 0 0; font-size: 14px; line-height: 1.45"><span style="font-weight: 800">Шаг 3 из 4: проверка структуры</span><span style="color: var(--ink-3); font-weight: 500">Мы распознали разделы работы. Подтвердите спорное место — остальное решено автоматически.</span></p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 700"><span style="width: 18px; height: 18px; border-radius: 6px; background: var(--inv-1); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800">ИР</span>Профиль: ИР КОП, КЭП ВКР, ИДК 09.03.03</span>
+<h1 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Проверьте структуру работы</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-2)">Мы разобрали <b style="color: var(--ink)">vkr_demo.docx</b>: 48 заголовков и разделов определились по тексту, виду и нумерации. Один вопрос мы не можем решить за вас — ответьте, и мы оформим без догадок.</p>
+</div>
+<div role="status" aria-live="polite" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px">
+<span style="position: relative; width: 44px; height: 44px; flex: none">
+<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke-width="5" style="stroke: color-mix(in srgb,var(--ink) 8%,transparent)"></circle><circle cx="22" cy="22" r="18" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.0 113.1" transform="rotate(-90 22 22)" style="transition: stroke-dasharray .4s cubic-bezier(.22,1,.36,1); stroke: var(--accent-deep)"></circle></svg>
+<span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">0/2</span>
+</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 800">Осталось 2 из 2</span><span style="font-size: 13px; color: var(--ink-3)">ответ на вопрос и ID контракта</span></span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+<div style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+
+<article id="q-intro" class="qcard" aria-labelledby="qh-intro" style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<span style="height: 28px; padding: 0 10px; border-radius: 999px; background: var(--inv-1); color: var(--white); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center">Вопрос 1 из 1</span>
+<span style="font-size: 15px; font-weight: 800">Текст без заголовка перед главой 1</span>
+<span style="font-size: 13px; color: var(--ink-3); font-weight: 600">Стр. 3–6, 13 абзацев</span>
+<span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--warn-1); color: var(--warn-ink)"><span class="pulse" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor"></span>Ждёт ответа</span>
+</div>
+
+<div class="qgrid" style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px">
+<figure style="margin: 0; background: var(--fill-3); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div class="tone-light" style="background: var(--surface); box-shadow: 0 4px 16px color-mix(in srgb,var(--shade-ink) 10%,transparent); border-radius: 4px; padding: 18px 20px 18px 30px; font-family: var(--font-doc); font-size: 13px; line-height: 1.55; color: var(--ink); display: flex; flex-direction: column; gap: 6px; min-height: 170px">
+
+<p class="" style="margin: 0; color: var(--ink-faint); text-align: center; font-weight: 700">Содержание … 2</p>
+
+<p class="hl" style="margin: 0; text-indent: 1.25em; text-align: justify">Учёт заявок в небольших организациях часто ведётся в таблицах и переписке, из-за чего обращения теряются…</p>
+
+<p class="hl" style="margin: 0; text-indent: 1.25em; text-align: justify">Актуальность темы связана с ростом числа обращений и необходимостью отвечать на них в срок…</p>
+
+<p class="" style="margin: 0; color: var(--ink-faint); text-align: center; font-weight: 700">ТЕОРЕТИЧЕСКИЕ ОСНОВЫ УЧЁТА ЗАЯВОК</p>
+
+</div>
+<figcaption style="font-size: 12px; color: var(--ink-3); font-weight: 600">Фрагмент вашего файла: выделено то, о чём вопрос</figcaption>
+</figure>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 800; color: var(--ink-3)">Что мы увидели</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4"><span style="flex: none; margin-top: 2px; width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></span>Перед первой главой 13 абзацев обычного текста</li>
+
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4"><span style="flex: none; margin-top: 2px; width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--fill-2); color: var(--ink-3)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></span>Над ними нет заголовка «Введение»</li>
+
+<li style="display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4"><span style="flex: none; margin-top: 2px; width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--fill-2); color: var(--ink-3)"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"></path></svg></span>В оглавлении введения тоже нет</li>
+
+</ul>
+<p style="margin: auto 0 0; font-size: 13px; line-height: 1.45; color: var(--ink-3)">Введение — обязательный раздел шаблона КЭП. Заголовок над текстом, в котором мы не уверены, сами не ставим.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line-soft)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 id="qh-intro" style="margin: 0; font-size: 20px; font-weight: 800">Это введение?</h2>
+<div role="radiogroup" aria-labelledby="qh-intro" style="display: inline-flex; padding: 3px; gap: 3px; border-radius: 999px; background: color-mix(in srgb,var(--gray) 14%,transparent)">
+<button type="button" role="radio" class="ans" aria-checked="false" style="height: 44px; padding: 0 20px; border: 0; border-radius: 999px; font: 700 15px var(--font-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--ink-2)">Да, это введение</button>
+<button type="button" role="radio" class="ans" aria-checked="false" style="height: 44px; padding: 0 20px; border: 0; border-radius: 999px; font: 700 15px var(--font-ui); cursor: pointer; background: transparent; color: var(--ink-2)">Нет</button>
+</div>
+</div>
+
+</div>
+</article>
+
+
+<section aria-labelledby="auto-h" style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="auto-h" style="margin: 0; font-size: 20px; font-weight: 800">Решено автоматически</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3)">Здесь признаков достаточно, поэтому мы не спрашиваем. Если решение неверное — отмените его.</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+
+<li id="a-ch1" class="qcard" style="border: 1px solid var(--line-soft); border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: var(--ink-3); font-weight: 600">Стр. 7, «ТЕОРЕТИЧЕСКИЕ ОСНОВЫ УЧЁТА ЗАЯВОК»</span>
+<span style="font-size: 15px; font-weight: 800">Глава 1 → «ГЛАВА 1. Теоретические основы учёта заявок»</span>
+<span style="font-size: 13px; line-height: 1.45; color: var(--ink-2)">Номера нет, но дальше идут разделы 1.1, 1.2, 1.3 — значит, это глава 1. Плюс новая страница и жирный крупный шрифт.</span>
+</div>
+<button type="button" class="ans" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 700 13px var(--font-ui); color: var(--ink); cursor: pointer">Не так? Отменить</button>
+</li>
+
+<li id="a-s23" class="qcard" style="border: 1px solid var(--line-soft); border-radius: 18px; padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center">
+<span style="flex: none; width: 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; color: var(--ink-3); font-weight: 600">Стр. 44, «2.3 Постановка задачи проектирования»</span>
+<span style="font-size: 15px; font-weight: 800">Раздел 2.3 → оформим как подпункт, добавим в оглавление</span>
+<span style="font-size: 13px; line-height: 1.45; color: var(--ink-2)">Шрифт обычный, но номер продолжает 2.1 и 2.2, а соседние строки не нумерованные — это не пункт списка.</span>
+</div>
+<button type="button" class="ans" aria-pressed="false" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 700 13px var(--font-ui); color: var(--ink); cursor: pointer">Не так? Отменить</button>
+</li>
+
+</ul>
+</section>
+
+<section aria-labelledby="data-h" style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="data-h" style="margin: 0; font-size: 20px; font-weight: 800">Таблица «Основные данные о работе»</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-3)">В шаблоне КЭП титульного листа нет — вместо него эта таблица. «Вид работы» сверяет робот, его мы заполним всегда. Остальное — как вам удобнее.</p>
+</div>
+<div role="radiogroup" aria-label="Как заполнить таблицу" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+
+<button type="button" role="radio" aria-checked="true" class="ans" style="text-align: left; padding: 14px 16px; border-radius: 18px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; font-family: var(--font-ui); background: var(--ok-1); border: 1.5px solid var(--line-ink)">
+<span style="flex: none; margin-top: 2px; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--line-inv); background: var(--accent)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--inv-1); "></span></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 800; color: var(--ink)">Заполнить сейчас на сайте</span><span style="font-size: 13px; line-height: 1.4; color: var(--ink-3)">Таблица будет полностью готова в файле</span></span>
+</button>
+
+<button type="button" role="radio" aria-checked="false" class="ans" style="text-align: left; padding: 14px 16px; border-radius: 18px; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; font-family: var(--font-ui); background: var(--surface); border: 1px solid var(--line)">
+<span style="flex: none; margin-top: 2px; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--fill-5); background: var(--surface)"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--inv-1); opacity: 0"></span></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 800; color: var(--ink)">Заполню сам в файле</span><span style="font-size: 13px; line-height: 1.4; color: var(--ink-3)">Оставим пустые ячейки, впишете в Word</span></span>
+</button>
+
+</div>
+
+
+<div class="fgrid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px">
+
+<div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-kind" style="font-size: 14px; font-weight: 700">Вид работы</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--info-1); color: var(--info-ink)">из профиля</span>
+</div>
+<input id="f-kind" class="fld" value="Комплексная электронная предзащита" readonly="" aria-invalid="false" aria-describedby="f-kind-h" placeholder="" style="background: var(--fill-1) !important; color: var(--ink-2)">
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-topic" style="font-size: 14px; font-weight: 700">Тема</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--ok-2); color: var(--ok-ink)">с титульного листа</span>
+</div>
+<input id="f-topic" class="fld" value="Разработка информационной системы учёта заявок" aria-invalid="false" aria-describedby="f-topic-h" placeholder="" style="">
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-disc" style="font-size: 14px; font-weight: 700">Название дисциплины</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--info-1); color: var(--info-ink)">из профиля</span>
+</div>
+<input id="f-disc" class="fld" value="Выполнение и защита выпускной квалификационной работы" aria-invalid="false" aria-describedby="f-disc-h" placeholder="" style="">
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; ">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-sur" style="font-size: 14px; font-weight: 700">Фамилия</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--ok-2); color: var(--ok-ink)">с титульного листа</span>
+</div>
+<input id="f-sur" class="fld" value="Иванова" aria-invalid="false" aria-describedby="f-sur-h" placeholder="" style="">
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; ">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-name" style="font-size: 14px; font-weight: 700">Имя</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--ok-2); color: var(--ok-ink)">с титульного листа</span>
+</div>
+<input id="f-name" class="fld" value="Мария" aria-invalid="false" aria-describedby="f-name-h" placeholder="" style="">
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; ">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-pat" style="font-size: 14px; font-weight: 700">Отчество</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--ok-2); color: var(--ok-ink)">с титульного листа</span>
+</div>
+<input id="f-pat" class="fld" value="Сергеевна" aria-invalid="false" aria-describedby="f-pat-h" placeholder="" style="">
+
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; ">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-id" style="font-size: 14px; font-weight: 700">ID (№ контракта)<span aria-hidden="true" style="color: var(--err-ink)"> *</span></label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--warn-1); color: var(--warn-ink)">нужно ввести</span>
+</div>
+<input id="f-id" class="fld" value="" aria-invalid="false" aria-describedby="f-id-h" placeholder="Например, 012345678901" style="">
+<span id="f-id-h" style="font-size: 13px; line-height: 1.4; color: var(--ink-3)">Номер договора из личного кабинета Ровеб.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px; ">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<label for="f-ver" style="font-size: 14px; font-weight: 700">Версия шаблона</label>
+<span style="font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: var(--info-1); color: var(--info-ink)">из шаблона вуза</span>
+</div>
+<input id="f-ver" class="fld" value="4.1" readonly="" aria-invalid="false" aria-describedby="f-ver-h" placeholder="" style="background: var(--fill-1) !important; color: var(--ink-2)">
+<span id="f-ver-h" style="font-size: 13px; line-height: 1.4; color: var(--ink-3)">Робот проверяет версию — менять её нельзя.</span>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<aside class="side" aria-labelledby="st-h" style="flex: 1 1 380px; min-width: 0; position: sticky; top: 88px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 id="st-h" style="margin: 0; font-size: 18px; font-weight: 800">Структура после оформления</h2>
+<span style="font-size: 12px; color: var(--ink-3); font-weight: 600">как в шаблоне КЭП</span>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; max-height: 470px; overflow-y: auto">
+
+<li><a href="#data-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--info-2); color: var(--info-ink)">
+
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; ">Основные данные о работе</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">вместо титульного листа</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--info-2); color: var(--info-ink)">
+
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; ">Содержание</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">построим заново, номера страниц — Word</span>
+</span>
+</a></li>
+
+<li><a href="#q-intro" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--warn-2); color: var(--warn-ink)">
+
+
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 9a3 3 0 0 1 5.6 1.4c0 2-2.8 2.4-2.8 4"></path><path d="M12 18.2v.1"></path></svg>
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-weight: 700">Введение</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--warn-ink)">вопрос</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--info-2); color: var(--info-ink)">
+
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; ">Основная часть</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">заголовок шаблона</span>
+</span>
+</a></li>
+
+<li><a href="#a-ch1" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 22px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">ГЛАВА 1. Теоретические основы учёта заявок</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">по разделам 1.1–1.3</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 40px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">1.1 Назначение системы учёта заявок</span>
+
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 40px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">1.2 Средства разработки</span>
+
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 22px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">ГЛАВА 2. Анализ предметной области</span>
+
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 40px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">2.1 Характеристика предметной области</span>
+
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 40px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">2.2 Требования к системе</span>
+
+</span>
+</a></li>
+
+<li><a href="#a-s23" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 40px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">2.3 Постановка задачи проектирования</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">продолжает 2.2</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 22px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">ГЛАВА 3. Проектирование и реализация</span>
+
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; ">Заключение</span>
+
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; ">Список использованной литературы</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">было «Список литературы»</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; ">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--info-2); color: var(--info-ink)">
+
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; ">Приложения</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">заголовок шаблона</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 22px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">Приложение А. Исходный код</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">было «Приложение 1»</span>
+</span>
+</a></li>
+
+<li><a href="#st-h" class="olink" style="display: flex; align-items: center; gap: 10px; padding: 6px 8px; padding-left: 22px">
+<span style="flex: none; width: 22px; height: 22px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; background: var(--ok-4); color: var(--ok-ink)">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+
+
+
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 14px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; ">Приложение Б. Схема базы данных</span>
+<span style="font-size: 12px; font-weight: 600; color: var(--ink-3)">было «Приложение 2»</span>
+</span>
+</a></li>
+
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; padding-top: 10px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--ink-3); font-weight: 600">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--ok-4)"></span>найдено</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--info-2)"></span>добавим по шаблону</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--warn-2)"></span>ждёт ответа</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--err-4)"></span>нет в работе</span>
+</div>
+</div>
+
+<div style="background: var(--inv-1); color: var(--white); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-weight: 700">Прогноз проверки ИР КОП</span>
+<span style="font-size: 26px; font-weight: 800; color: var(--accent)">18 / 18</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: var(--night-ink-2)">Наша проверка повторяет 18 пунктов отчёта робота. После оформления все пункты пройдут.</p>
+
+<a href="#" class="btn btn-accent" aria-disabled="true" style="height: 52px; border-radius: 12px; font: 700 16px var(--font-ui); text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--night-5) !important; color: var(--night-ink-3); box-shadow: none !important; cursor: not-allowed">Продолжить оформление<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+
+<span style="font-size: 13px; color: var(--night-ink-3)">Кнопка станет активной после ответа.</span>
+</div>
+</aside>
+</div>
+</div>
+<div class="mbar" role="region" aria-label="Готовность к оформлению">
+<div class="mbar-t"><b>Осталось 2 из 2</b><span>ответ на вопрос и ID контракта</span></div>
+<a href="#" class="btn btn-accent tone-light mbar-btn" style="background: var(--inv-1); color: var(--white); box-shadow: none !important">К вопросу</a>
+</div>
+</div>
+</div>
 <div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
 <script src="dc-lite.js"></script>
 <script>

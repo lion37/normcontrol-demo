@@ -6,6 +6,22 @@
 <meta name="robots" content="noindex">
 <title>Страница заказа: демо</title>
 <meta name="description" content="Страница заказа: скачать оформленную работу и отчёт, срок хранения и удаление файлов.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#121A24">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Оформление">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Страница заказа: демо">
+<meta property="og:description" content="Страница заказа: скачать оформленную работу и отчёт, срок хранения и удаление файлов.">
+<meta property="og:url" content="https://lion37.github.io/normcontrol-demo/order.html">
+<meta property="og:image" content="https://lion37.github.io/normcontrol-demo/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 
 <meta name="color-scheme" content="light dark">
@@ -448,7 +464,81 @@ body:has(.ord-empty) header .timer{display:none !important}
 
 </div>
 </template>
-<div id="app"></div>
+<div id="app">
+
+<div class="lg-page" style="font-family: var(--font-ui); color: var(--ink); background: var(--page); min-height: 100vh">
+
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1264px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 17px; color: var(--ink)">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill: var(--night)"></rect><path d="M10.5 7.5h7l5 5v11a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M17.5 7.5v5h5" fill="none" stroke-width="1.6" stroke-linejoin="round" style="stroke: var(--white)"></path><path d="M12.5 15.5h5.5M12.5 18.5h3.5" stroke-width="1.6" stroke-linecap="round" style="stroke: var(--night-ink-4)"></path><circle cx="22.5" cy="22.5" r="5.5" stroke-width="1.5" style="fill: var(--accent); stroke: var(--night)"></circle><path d="M20.2 22.6l1.6 1.6 3-3.2" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--night)"></path></svg>
+Оформление</a>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: flex-end">
+<span class="timer" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); font-weight: 600"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Файлы удалятся через 23 ч 41 мин</span>
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--info-1); color: var(--info-ink); font-size: 13px; font-weight: 700">Демонстрация</span><button type="button" class="theme-btn" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg></button>
+</div>
+</div>
+</header>
+
+<div style="max-width: 1264px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-direction: column; gap: 32px">
+
+
+<div class="ord-grid">
+<section aria-labelledby="ord-h" class="ord-main">
+<div class="ord-head">
+<h1 id="ord-h">Заказ оплачен</h1>
+<p>Оформленная работа и отчёт доступны, пока файлы не удалены.</p>
+</div>
+
+<div class="ord-card">
+<div class="ord-file">
+<svg width="40" height="48" viewBox="0 0 48 58" aria-hidden="true" style="flex: none"><path d="M6 1.5h24l16.5 16.5V52A4.5 4.5 0 0 1 42 56.5H6A4.5 4.5 0 0 1 1.5 52V6A4.5 4.5 0 0 1 6 1.5z" stroke-width="1.5" stroke-linejoin="round" style="fill: var(--sheet); stroke: var(--line-3)"></path><path d="M30 1.5V14a4 4 0 0 0 4 4h12.5" fill="none" stroke-width="1.5" stroke-linejoin="round" style="stroke: var(--line-3)"></path></svg>
+<div class="ord-meta"><span class="ord-name" title="kursovaya_rabota_final_ispravlennaya_v3_oformleno.docx">kursovaya_rabota_final_ispravlennaya_v3_oformleno.docx</span><span class="ord-sub">Оформлено по вашим параметрам</span></div>
+</div>
+<div class="ord-actions">
+<button type="button" class="btn btn-accent tone-light" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 22px; border: 0; background: var(--accent); color: var(--night); font: 700 16px var(--font-ui); cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"></path></svg>Скачать DOCX</button>
+<button type="button" class="btn btn-line" style="height: 52px; padding: 0 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 15px var(--font-ui); cursor: pointer">Скачать отчёт</button>
+</div>
+</div>
+
+<div class="ord-card">
+<h2 id="rep-h" class="ord-h2">Что изменилось</h2>
+<dl class="ord-stats">
+<div><dt>Исправлено</dt><dd>3</dd></div>
+<div><dt>Требует проверки</dt><dd>2</dd></div>
+<div><dt>Не поддерживается</dt><dd>1</dd></div>
+</dl>
+<a href="result.html?state=ready" class="ord-link">Предпросмотр и отчёт</a>
+</div>
+</section>
+
+<aside aria-labelledby="keep-h" class="ord-side">
+<div class="ord-card">
+<h2 id="keep-h" class="ord-h2">Хранение файлов</h2>
+<p class="ord-time"><b>23 ч 41 мин</b><span>до автоматического удаления</span></p>
+<p class="ord-text">Исходный и оформленный файлы удаляются через 24 часа после загрузки.</p>
+
+<button type="button" class="btn ord-del">Удалить файлы сейчас</button>
+
+
+</div>
+<div class="ord-card">
+<h2 class="ord-h2">Нужно оформить ещё одну работу?</h2>
+<a href="file.html" class="btn btn-line" style="display: inline-flex; align-items: center; align-self: flex-start; height: 48px; padding: 0 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">Загрузить новую работу</a>
+</div>
+</aside>
+</div>
+
+
+
+
+
+
+<nav aria-label="Демо-состояния" class="demo-states"><span>Демо, показать состояние:</span><a href="order.html">заказ</a><a href="order.html?state=expired">срок хранения истёк</a><a href="order.html?state=missing">ссылка не работает</a></nav>
+</div>
+
+</div>
+</div>
 <div class="demo-badge">Демо-макет: файлы не обрабатываются</div>
 <script src="dc-lite.js"></script>
 <script>
