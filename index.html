@@ -204,7 +204,7 @@ a{color:var(--ink)}a:hover{color:var(--ink)}
 .card{transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .2s}
 @media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);border-color:var(--line-hover) !important;box-shadow:0 18px 40px -18px color-mix(in srgb,var(--shade-ink) 22%,transparent)}}
 .fadeup{animation:fadeUp .55s cubic-bezier(.22,1,.36,1) both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes fixX{0%,18%{transform:translateX(var(--dx))}42%,88%{transform:translateX(0)}100%{transform:translateX(var(--dx))}}
 @keyframes fixH{0%,18%{transform:translateX(-36px) scale(1.14)}42%,88%{transform:none}100%{transform:translateX(-36px) scale(1.14)}}
 @keyframes gap{0%,18%{transform:translateY(var(--dy))}42%,88%{transform:none}100%{transform:translateY(var(--dy))}}
